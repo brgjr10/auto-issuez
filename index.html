@@ -93,13 +93,13 @@ td { vertical-align: middle; }
 <body>
 <div class="container">
     <header>
-        <h1>🐛 Bug Hunt Dashboard</h1>
+        <h1>\U0001f41b Bug Hunt Dashboard</h1>
         <div class="controls">
             <select id="repoFilter"><option value="">All Repositories</option></select>
             <select id="statusFilter"><option value="">All Statuses</option><option value="open">Open</option><option value="closed">Closed</option><option value="fixed">Fixed</option></select>
             <select id="severityFilter"><option value="">All Severities</option><option value="critical">Critical</option><option value="high">High</option><option value="medium">Medium</option><option value="low">Low</option></select>
             <select id="toolFilter"><option value="">All Tools</option></select>
-            <button id="refreshBtn">🔄 Refresh</button>
+            <button id="refreshBtn">\U0001f504 Refresh</button>
         </div>
     </header>
 
@@ -177,7 +177,7 @@ td { vertical-align: middle; }
 <script>
 // State
 let allIssues = [];
-let allRepos = {"brgjr10/auto-issuez": {"name": "brgjr10/auto-issuez", "issues": [], "last_scan": "2026-11-29T18:21:00.011174", "last_commit": "14356ad71ca267573f561d7633a86d9c57dd090f"}, "brgjr10/api-proxy-tracker": {"name": "brgjr10/api-proxy-tracker", "issues": [], "last_scan": "2026-11-29T18:04:00.263598", "last_commit": "7c9e10dc0fb48aac6a8d24b874818d7634d37d64"}, "brgjr10/radio-camera-bridge": {"name": "brgjr10/radio-camera-bridge", "issues": [], "last_scan": "2026-11-29T18:04:09.565568", "last_commit": "b0904fe802dae2131520d5b004cce128fb9ed830"}, "brgjr10/kvistcode": {"name": "brgjr10/kvistcode", "issues": [], "last_scan": "2026-11-29T18:05:18.970014", "last_commit": "eb69574e93ba88258aae22fa23d13a7c5f77017c"}, "brgjr10/portainer": {"name": "brgjr10/portainer", "issues": [], "last_scan": "2026-11-29T18:08:42.936956", "last_commit": "7b94e78a6acdb0a6f72f40100457ac38f197aebe"}, "brgjr10/portainer-theme": {"name": "brgjr10/portainer-theme", "issues": [], "last_scan": "2026-11-29T18:08:52.129855", "last_commit": "369c2922198aed754a77c79c454f4f227e087cb7"}, "brgjr10/kaleidosync": {"name": "brgjr10/kaleidosync", "issues": [], "last_scan": "2026-11-29T18:09:48.752563", "last_commit": "0a62138f3e481ed23d9e70ff1d350d26f3bfb8de"}, "brgjr10/gnome-dotfiles": {"name": "brgjr10/gnome-dotfiles", "issues": [], "last_scan": "2026-11-29T18:10:22.903097", "last_commit": "b8e41ad12ab5c4e7e53974bb28880494440f6672"}, "brgjr10/dispo-deals": {"name": "brgjr10/dispo-deals", "issues": [], "last_scan": "2026-11-29T18:10:43.745159", "last_commit": "ddcc4b9ec6698afec23c40f12553d6794896255b"}, "brgjr10/brgjr10": {"name": "brgjr10/brgjr10", "issues": [], "last_scan": "2026-11-29T18:10:53.397774", "last_commit": "a9140549f5dae66ab71399d97d35513c8f0477b9"}, "brgjr10/kilo-config-management": {"name": "brgjr10/kilo-config-management", "issues": [], "last_scan": "2026-11-29T18:11:04.828813", "last_commit": "4cf3879757e5e156fab04a2819bf85c854783638"}, "brgjr10/plane-tracker": {"name": "brgjr10/plane-tracker", "issues": [], "last_scan": "2026-11-29T18:11:29.727071", "last_commit": "c009fe61c85d09796e5753c600610480a0aa78a0"}, "brgjr10/youtube-deskop": {"name": "brgjr10/youtube-deskop", "issues": [], "last_scan": "2026-11-29T18:11:40.218291", "last_commit": "89b550eae55f98de326ec669a30b3fb4e3cf98b9"}, "brgjr10/watson-osint-linux": {"name": "brgjr10/watson-osint-linux", "issues": [], "last_scan": "2026-11-29T18:11:51.599742", "last_commit": "e072a89939bb9c6205a5e0d978765c7604dfcffa"}, "brgjr10/Spotipy-Player": {"name": "brgjr10/Spotipy-Player", "issues": [], "last_scan": "2026-11-29T18:11:56.921501", "last_commit": "16e4fa97274c7fbe42fe1dd8e86f31ba7086ae53"}, "brgjr10/coil-calculator": {"name": "brgjr10/coil-calculator", "issues": [], "last_scan": "2026-11-29T18:12:10.763251", "last_commit": "6859df57594e3b66e3b0ec86696272055a578e55"}, "brgjr10/Zima-MCP": {"name": "brgjr10/Zima-MCP", "issues": [], "last_scan": "2026-11-29T18:12:23.322793", "last_commit": "616c701fced9692b6a43e2173cc3baa722f7b569"}, "brgjr10/radioapp": {"name": "brgjr10/radioapp", "issues": [], "last_scan": "2026-11-29T18:12:34.176801", "last_commit": "26dac38c37780c55daea0b326033851daa1ca2ab"}, "brgjr10/odot-dashboard": {"name": "brgjr10/odot-dashboard", "issues": [], "last_scan": "2026-11-29T18:12:46.682461", "last_commit": "14d166fbe30c66976b8937fc7114ce059f5fa447"}, "brgjr10/auto-montage": {"name": "brgjr10/auto-montage", "issues": [], "last_scan": "2026-11-29T18:13:19.431921", "last_commit": "c65a5e0f974f4f2a033238a9acc29075017b00af"}, "brgjr10/issuez": {"name": "brgjr10/issuez", "issues": [], "last_scan": "2026-11-29T18:13:30.067169", "last_commit": "007373a73f18778954b0999b0b00c13f81812a22"}, "brgjr10/second_brain": {"name": "brgjr10/second_brain", "issues": [], "last_scan": "2026-11-29T18:13:35.916441", "last_commit": "eb306b06dba6ae53182d80f45030f8b4f6cbe23a"}, "brgjr10/WFProj": {"name": "brgjr10/WFProj", "issues": [], "last_scan": "2026-11-29T18:13:47.528078", "last_commit": "ce388ec39640bbe6e83f142a710c89e4fb9d8c9c"}, "brgjr10/tampermonkey-scripts": {"name": "brgjr10/tampermonkey-scripts", "issues": [], "last_scan": "2026-11-29T18:13:53.173728", "last_commit": "e6d9a834d2af38be5197027f5f139771dff10083"}, "brgjr10/drawpyo": {"name": "brgjr10/drawpyo", "issues": [], "last_scan": "2026-11-29T18:14:06.138846", "last_commit": "bf4abec95bcc3e6f6ab077a0c40828ba541441a6"}, "brgjr10/kilo-agent-mgr": {"name": "brgjr10/kilo-agent-mgr", "issues": [], "last_scan": "2026-11-29T18:14:16.924660", "last_commit": "26be21c2c963df13f4a675557a5ab9f1127f99fd"}, "brgjr10/gitphoto": {"name": "brgjr10/gitphoto", "issues": [], "last_scan": "2026-11-29T18:14:27.412718", "last_commit": "4aaf6c2f758d6e277c7fc8709c1fc31b3e5dbffd"}, "brgjr10/SparrowCord": {"name": "brgjr10/SparrowCord", "issues": [], "last_scan": "2026-11-29T18:14:37.008406", "last_commit": "024cc78c53fc98881131728fb4fa5f57ece176a5"}, "brgjr10/daily-recap-bot": {"name": "brgjr10/daily-recap-bot", "issues": [], "last_scan": "2026-11-29T18:14:45.686197", "last_commit": "24dbedb2053c5cbbb70dd87951a5ff6dd8e1b1df"}, "brgjr10/pit-tv": {"name": "brgjr10/pit-tv", "issues": [], "last_scan": "2026-11-29T18:14:57.530709", "last_commit": "f798b90df9636233447c58c22201db9e64c433c5"}, "brgjr10/watch-later": {"name": "brgjr10/watch-later", "issues": [], "last_scan": "2026-11-29T18:15:10.225120", "last_commit": "145621273e22552a0947a7f653c75a6f0da5098e"}, "brgjr10/PatrolTube": {"name": "brgjr10/PatrolTube", "issues": [], "last_scan": "2026-11-29T18:15:21.049957", "last_commit": "3ee46167d88b02e0a107fc6618422e4083fc75ba"}, "brgjr10/satellite-app": {"name": "brgjr10/satellite-app", "issues": [], "last_scan": "2026-11-29T18:15:50.759202", "last_commit": "a44a2001b2e52c121dc864ae2d6078675fecf940"}, "brgjr10/SpotifyConnectLocal": {"name": "brgjr10/SpotifyConnectLocal", "issues": [], "last_scan": "2026-11-29T18:15:55.886956", "last_commit": "44731b395218345fe34531ac065a130239deba5a"}, "brgjr10/custom-dashboard": {"name": "brgjr10/custom-dashboard", "issues": [], "last_scan": "2026-11-29T18:16:07.083976", "last_commit": "9eaa412b126855071cba0a8377d6d62815e85826"}, "brgjr10/strudel-ui": {"name": "brgjr10/strudel-ui", "issues": [], "last_scan": "2026-11-29T18:16:12.811535", "last_commit": "5b335a99676b602ef7136910575412f19e23cd50"}, "brgjr10/brgjr10.github.io": {"name": "brgjr10/brgjr10.github.io", "issues": [], "last_scan": "2026-11-29T18:16:21.944140", "last_commit": "79dd04d51ecdf701722c38e514a4c0194b713b2f"}, "brgjr10/codebase-memory-mcp-dockerfiles": {"name": "brgjr10/codebase-memory-mcp-dockerfiles", "issues": [], "last_scan": "2026-11-29T18:16:30.576113", "last_commit": "bfea9e9a23dc42e625da9020eec922a2d963e231"}};
+let allRepos = {};
 let currentPage = 1;
 const PAGE_SIZE = 50;
 
@@ -198,7 +198,7 @@ const reposTable = document.getElementById('reposTable');
 const reposBody = document.getElementById('reposBody');
 const reposLoading = document.getElementById('reposLoading');
 
-// Load data
+// Load data from .bug_hunt_state.json or reports/
 async function loadData() {
     issuesLoading.style.display = 'block';
     issuesTable.style.display = 'none';
@@ -207,20 +207,25 @@ async function loadData() {
     reposTable.style.display = 'none';
 
     try {
-        // Try to load from local state file first
         let state = null;
+        
+        // Try to load from .bug_hunt_state.json
         try {
             const resp = await fetch('.bug_hunt_state.json');
-            if (resp.ok) state = await resp.json();
-        } catch {}
+            if (resp.ok) {
+                state = await resp.json();
+            }
+        } catch (e) {
+            console.debug('Could not load .bug_hunt_state.json:', e);
+        }
 
-        // If no local state, try to load from reports
+        // If no state, try reports/
         if (!state) {
             try {
                 const resp = await fetch('reports/');
                 if (resp.ok) {
                     const text = await resp.text();
-                    const match = text.match(/hunt_report_[\d_]+\.json/);
+                    const match = text.match(/hunt_report_[\\d_]+\\.json/);
                     if (match) {
                         const reportResp = await fetch('reports/' + match[0]);
                         if (reportResp.ok) {
@@ -229,7 +234,9 @@ async function loadData() {
                         }
                     }
                 }
-            } catch {}
+            } catch (e) {
+                console.debug('Could not load reports:', e);
+            }
         }
 
         if (state) {
@@ -247,7 +254,6 @@ function processState(state) {
     allIssues = [];
     allRepos = {};
 
-    // Extract issues from state
     for (const [repoName, repoState] of Object.entries(state.repos || {})) {
         allRepos[repoName] = {
             name: repoName,
@@ -257,17 +263,12 @@ function processState(state) {
         };
 
         for (const [fp, issue] of Object.entries(repoState.known_issues || {})) {
-            const issueData = {
-                ...issue,
-                repository: repoName,
-                fingerprint: fp,
-            };
+            const issueData = { ...issue, repository: repoName, fingerprint: fp };
             allIssues.push(issueData);
             allRepos[repoName].issues.push(issueData);
         }
     }
 
-    // Populate filters
     populateFilters();
     renderStats();
     renderIssues();
@@ -378,19 +379,19 @@ function renderPagination(total) {
 
     let html = '';
     if (currentPage > 1) {
-        html += `<button class="page-btn" onclick="goPage(${currentPage - 1})">← Prev</button>`;
+        html += `<button class="page-btn" onclick="goPage(${currentPage - 1})">\u2190 Prev</button>`;
     }
     
     for (let i = 1; i <= totalPages; i++) {
         if (i === 1 || i === totalPages || (i >= currentPage - 2 && i <= currentPage + 2)) {
             html += `<button class="page-btn ${i === currentPage ? 'active' : ''}" onclick="goPage(${i})">${i}</button>`;
         } else if (i === currentPage - 3 || i === currentPage + 3) {
-            html += `<span style="padding: 0 8px; color: var(--text-muted);">…</span>`;
+            html += `<span style="padding: 0 8px; color: var(--text-muted);">\u2026</span>`;
         }
     }
     
     if (currentPage < totalPages) {
-        html += `<button class="page-btn" onclick="goPage(${currentPage + 1})">Next →</button>`;
+        html += `<button class="page-btn" onclick="goPage(${currentPage + 1})">Next \u2192</button>`;
     }
     
     issuesPagination.innerHTML = html;
@@ -438,7 +439,7 @@ function formatDate(dateStr) {
 
 function escapeHtml(text) {
     if (!text) return '';
-    return String(text).replace(/[&<>"']/g, m => ({'&':'&','<':'<','>':'>','"':'"',"'":'''}[m]));
+    return String(text).replace(/[&<>"']/g, m => ({'&':'&','<':'<','>':'>','"':'"',"'":'\''}[m]));
 }
 
 function showEmptyState() {
