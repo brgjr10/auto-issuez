@@ -198,7 +198,7 @@ const reposTable = document.getElementById('reposTable');
 const reposBody = document.getElementById('reposBody');
 const reposLoading = document.getElementById('reposLoading');
 
-// Load data from .bug_hunt_state.json or reports/
+// Load data from bug_hunt_state.json or reports/
 async function loadData() {
     issuesLoading.style.display = 'block';
     issuesTable.style.display = 'none';
@@ -209,14 +209,14 @@ async function loadData() {
     try {
         let state = null;
         
-        // Try to load from .bug_hunt_state.json
+        // Try to load from bug_hunt_state.json
         try {
-            const resp = await fetch('.bug_hunt_state.json');
+            const resp = await fetch('bug_hunt_state.json');
             if (resp.ok) {
                 state = await resp.json();
             }
         } catch (e) {
-            console.debug('Could not load .bug_hunt_state.json:', e);
+            console.debug('Could not load bug_hunt_state.json:', e);
         }
 
         // If no state, try reports/
@@ -448,7 +448,7 @@ function showEmptyState() {
     issuesEmpty.innerHTML = `
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 12h6M9 12a9 9 0 110-18 9 9 0 010 18z"/></svg>
         <p>No data found. Run the bug hunter to generate reports.</p>
-        <p style="font-size: 0.875rem; margin-top: 8px;">Expected: <code>.bug_hunt_state.json</code> or <code>reports/hunt_report_*.json</code></p>
+        <p style="font-size: 0.875rem; margin-top: 8px;">Expected: <code>bug_hunt_state.json</code> or <code>reports/hunt_report_*.json</code></p>
     `;
     reposLoading.style.display = 'none';
 }
