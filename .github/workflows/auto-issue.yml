@@ -1,0 +1,207 @@
+name: Auto Bug Hunt & Issue Creator
+
+on:
+  schedule:
+    - cron: '0 */6 * * *'  # Every 6 hours
+  workflow_dispatch:
+    inputs:
+      repos:
+        description: 'Comma-separated list of repos (owner/repo). Empty = all accessible repos'
+        required: false
+        type: string
+      dry_run:
+        description: 'Run without creating/closing issues'
+        required: false
+        type: boolean
+        default: false
+
+# Concurrency: cancel in-progress runs for same workflow
+concurrency:
+  group: bug-hunt-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: write      # Needed to push state file + dashboard
+  issues: write        # Create/close issues on target repos
+  pull-requests: write # Create auto-fix PRs
+  pages: write         # Deploy dashboard to GitHub Pages
+  id-token: write      # For OIDC token if needed
+
+jobs:
+  bug-hunt:
+    name: Hunt Bugs & Manage Issues
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      # Use PAT for account-wide access (GH_PAT), fallback to GITHUB_TOKEN for single repo
+      GH_PAT: ${{ secrets.GH_PAT }}
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    
+    steps:
+      - name: Checkout bug-hunt CI repo
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ github.repository }}
+          token: ${{ secrets.GITHUB_TOKEN }}
+          fetch-depth: 0  # Need full history for state file
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: Install system dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq \
+            shellcheck \
+            hadolint \
+            nodejs \
+            npm \
+            golang-go \
+            cargo \
+            python3-pip \
+            pipx \
+            jq \
+            git \
+            2>/dev/null | tail -5
+
+      - name: Install Python scanners
+        run: |
+          pip install --break-system-packages -r requirements.txt
+          pip install --break-system-packages \
+            ruff bandit semgrep pip-audit radon vulture pip-licenses \
+            2>/dev/null | tail -5
+
+      - name: Install Node.js scanners
+        run: |
+          npm install -g eslint@latest 2>/dev/null | tail -3
+          # npm audit is built into npm
+
+      - name: Install Go scanners
+        run: |
+          # golangci-lint
+          curl -sSfL https://raw.githubusercontent.com/golangci/golangci-lint/master/install.sh | sh -s -- -b $(go env GOPATH)/bin v1.60.0 2>/dev/null
+          export PATH=$PATH:$(go env GOPATH)/bin
+          # govulncheck
+          go install golang.org/x/vuln/cmd/govulncheck@latest 2>/dev/null
+          echo "$(go env GOPATH)/bin" >> $GITHUB_PATH
+
+      - name: Install Rust scanners
+        run: |
+          rustup component add clippy 2>/dev/null
+          cargo install cargo-license 2>/dev/null | tail -3
+          echo "$HOME/.cargo/bin" >> $GITHUB_PATH
+
+      - name: Install security scanners
+        run: |
+          # gitleaks
+          curl -sSfL https://github.com/gitleaks/gitleaks/releases/latest/download/gitleaks_$(uname -s)_x64.tar.gz | tar -xz -C /usr/local/bin 2>/dev/null
+          # trufflehog
+          curl -sSfL https://github.com/trufflesecurity/trufflehog/releases/latest/download/trufflehog_$(uname -s)_x64.tar.gz | tar -xz -C /usr/local/bin 2>/dev/null
+          # trivy
+          curl -sSfL https://github.com/aquasecurity/trivy/releases/latest/download/trivy_$(uname -s)-64bit.deb -o /tmp/trivy.deb && sudo dpkg -i /tmp/trivy.deb 2>/dev/null
+          # checkov
+          pip install --break-system-packages checkov 2>/dev/null | tail -3
+
+      - name: Install Go licenses tool
+        run: |
+          go install github.com/google/go-licenses@latest 2>/dev/null
+
+      - name: Configure Git
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+
+      - name: Run Bug Hunter
+        id: bug_hunt
+        env:
+          GITHUB_TOKEN: ${{ env.GH_PAT }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          DRY_RUN: ${{ github.event.inputs.dry_run || 'false' }}
+          TARGET_REPOS: ${{ github.event.inputs.repos || '' }}
+          LOG_LEVEL: INFO
+          # Notification secrets (optional)
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+          SLACK_CHANNEL: ${{ secrets.SLACK_CHANNEL }}
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          EMAIL_WEBHOOK_URL: ${{ secrets.EMAIL_WEBHOOK_URL }}
+          EMAIL_TO: ${{ secrets.EMAIL_TO }}
+          WEBHOOK_URL: ${{ secrets.WEBHOOK_URL }}
+          WEBHOOK_SECRET: ${{ secrets.WEBHOOK_SECRET }}
+          NOTIFY_ENABLED: ${{ secrets.NOTIFY_ENABLED != '' && 'true' || 'false' }}
+          # Auto-fix config
+          AUTO_FIX_ENABLED: ${{ secrets.AUTO_FIX_ENABLED != '' && 'true' || 'true' }}
+          MAX_FIXES_PER_PR: ${{ secrets.MAX_FIXES_PER_PR || '20' }}
+          AUTO_FIX_REQUIRE_REVIEW: ${{ secrets.AUTO_FIX_REQUIRE_REVIEW != '' && 'true' || 'true' }}
+          # Incremental scanning
+          INCREMENTAL_ENABLED: ${{ secrets.INCREMENTAL_ENABLED != '' && 'true' || 'false' }}
+          INCREMENTAL_BASE_BRANCH: ${{ secrets.INCREMENTAL_BASE_BRANCH || 'main' }}
+          # Dashboard
+          DASHBOARD_ENABLED: ${{ secrets.DASHBOARD_ENABLED != '' && 'true' || 'true' }}
+          DASHBOARD_OUTPUT: dashboard.html
+        run: |
+          python -m bug_hunter.main
+
+      - name: Commit state file & dashboard
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        run: |
+          # Check if state file or dashboard changed
+          if git diff --quiet .bug_hunt_state.json dashboard.html 2>/dev/null; then
+            echo "No changes to commit"
+          else
+            git add .bug_hunt_state.json dashboard.html
+            git commit -m "🤖 Update bug hunt state & dashboard [skip ci]"
+            git push origin HEAD:${{ github.ref_name }}
+            echo "State & dashboard committed"
+          fi
+
+      - name: Deploy dashboard to GitHub Pages
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        run: |
+          # Deploy to gh-pages branch
+          if [ -f dashboard.html ]; then
+            git checkout --orphan gh-pages 2>/dev/null || git checkout gh-pages
+            git rm -rf . 2>/dev/null || true
+            cp dashboard.html ./index.html
+            git add index.html
+            git commit -m "📊 Deploy bug hunt dashboard [skip ci]" || echo "No dashboard changes"
+            git push origin gh-pages --force
+            echo "Dashboard deployed to GitHub Pages branch"
+          fi
+          
+          # Also copy to docs/ for main branch deployment (if Pages uses main/docs)
+          mkdir -p docs
+          cp dashboard.html docs/index.html
+          git add docs/index.html
+          git commit -m "📊 Update docs/ dashboard [skip ci]" || echo "No docs changes"
+          git push origin HEAD:${{ github.ref_name }}
+          echo "Dashboard also copied to docs/ for main branch Pages"
+
+      - name: Upload hunt report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bug-hunt-report-${{ github.run_id }}
+          path: |
+            reports/*.json
+            reports/*.md
+          retention-days: 30
+
+      - name: Comment summary on workflow run
+        if: always()
+        uses: thollender/gh-workflow-run-comment@v1
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          body: |
+            ## Bug Hunt Summary
+            - **Repos scanned**: ${{ steps.bug_hunt.outputs.repos_scanned || '0' }}
+            - **New issues created**: ${{ steps.bug_hunt.outputs.issues_created || '0' }}
+            - **Issues auto-closed (fixed)**: ${{ steps.bug_hunt.outputs.issues_closed || '0' }}
+            - **Duplicates skipped**: ${{ steps.bug_hunt.outputs.duplicates_skipped || '0' }}
+            - **Auto-fix PRs**: ${{ steps.bug_hunt.outputs.auto_fix_prs || '0' }}
+            - **Errors**: ${{ steps.bug_hunt.outputs.errors || '0' }}
+            
+            Full report available in workflow artifacts.
+            Dashboard: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/

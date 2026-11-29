@@ -1,0 +1,17 @@
+# gh-personal-bug-hunt-ci
+# Automated bug hunter that creates issues on repos and auto-closes when fixed
+
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.coverage
+.mypy_cache/
+.ruff_cache/
+dist/
+build/
+*.egg-info/
+.env
+.bug_hunt_state.json
+reports/
+*.log
