@@ -2,7 +2,7 @@
 # Automated bug hunter that creates issues on repos and auto-closes when fixed
 
 # Core dependencies
-github.py>=1.5.1
+PyGithub>=2.10.0
 httpx>=0.27.0
 PyYAML>=6.0.1
 rich>=13.7.0
