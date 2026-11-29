@@ -10,7 +10,7 @@ from bug_hunter.models import BugHuntState, GitHubIssue, IssueStatus, Severity
 logger = logging.getLogger(__name__)
 
 # Single-file HTML dashboard - dark theme, no build step, shareable
-DASHBOARD_HTML = """
+DASHBOARD_HTML = r"""
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -450,7 +450,7 @@ function formatDate(dateStr) {
 
 function escapeHtml(text) {
     if (!text) return '';
-    return String(text).replace(/[&<>"']/g, m => ({'&':'&','<':'<','>':'>','"':'"',"'":'''}[m]));
+    return String(text).replace(/[&<>"']/g, m => ({'&':'&','<':'<','>':'>','"':'"',"'":\''}[m]));
 }
 
 function showEmptyState() {
