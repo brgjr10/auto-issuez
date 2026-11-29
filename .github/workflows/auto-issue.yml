@@ -157,24 +157,30 @@ jobs:
       - name: Deploy dashboard to GitHub Pages
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         run: |
-          # Deploy to gh-pages branch
+          # Save dashboard before switching branches
           if [ -f dashboard.html ]; then
+            cp dashboard.html /tmp/dashboard.html
+            
+            # Deploy to gh-pages branch
             git checkout --orphan gh-pages 2>/dev/null || git checkout gh-pages
             git rm -rf . 2>/dev/null || true
-            cp dashboard.html ./index.html
+            cp /tmp/dashboard.html ./index.html
             git add index.html
             git commit -m "📊 Deploy bug hunt dashboard [skip ci]" || echo "No dashboard changes"
             git push origin gh-pages --force
             echo "Dashboard deployed to GitHub Pages branch"
+            
+            # Also copy to docs/ on main branch
+            git checkout ${{ github.ref_name }}
+            mkdir -p docs
+            cp /tmp/dashboard.html docs/index.html
+            git add docs/index.html
+            git commit -m "📊 Update docs/ dashboard [skip ci]" || echo "No docs changes"
+            git push origin HEAD:${{ github.ref_name }}
+            echo "Dashboard also copied to docs/ for main branch Pages"
+          else
+            echo "No dashboard.html found to deploy"
           fi
-          
-          # Also copy to docs/ for main branch deployment
-          mkdir -p docs
-          cp dashboard.html docs/index.html
-          git add docs/index.html
-          git commit -m "📊 Update docs/ dashboard [skip ci]" || echo "No docs changes"
-          git push origin HEAD:${{ github.ref_name }}
-          echo "Dashboard also copied to docs/ for main branch Pages"
 
       - name: Upload hunt report
         if: always()
