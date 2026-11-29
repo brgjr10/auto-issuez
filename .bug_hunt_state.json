@@ -3,15 +3,899 @@
   "repos": {
     "brgjr10/auto-issuez": {
       "repo_full_name": "brgjr10/auto-issuez",
-      "known_issues": {},
-      "last_scan": "2026-11-29T18:21:00.011174",
-      "last_commit_sha": "14356ad71ca267573f561d7633a86d9c57dd090f"
+      "known_issues": {
+        "dde93b28bd6a2a05": {
+          "number": 1,
+          "title": "[semgrep] yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-a...",
+          "body": "\ud83d\udfe1 **Automated Bug Detection**\n\n**Tool:** `semgrep`\n**Rule:** `yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag`\n**Severity:** MEDIUM\n**File:** `/tmp/bug_hunt_repos/brgjr10/auto-issuez/.github/workflows/auto-issue.yml:40:9`\n\n**Message:**\nGitHub Actions step uses a mutable tag or branch reference. Tags and branch names can be silently repointed by the action owner, enabling supply-chain attacks \u2014 as seen in the trivy-action and kics-github-action compromises. Pin the reference to a full 40-character commit SHA instead, e.g. `uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608`.\n\n**Code Context:**\n``` \nrequires login\n```\n\n**Suggested Fix:**\n_No automatic fix suggestion available_\n\n**Confidence:** 100%\n\n---\n*Fingerprint:* `dde93b28bd6a2a05`\n*Location Key:* `/tmp/bug_hunt_repos/brgjr10/auto-issuez/.github/workflows/auto-issue.yml:40:yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag`\n*This issue was created automatically. It will be closed automatically when the underlying code issue is fixed.*\n",
+          "labels": [
+            "automated",
+            "bug",
+            "medium",
+            "semgrep"
+          ],
+          "state": "open",
+          "url": "https://github.com/brgjr10/auto-issuez/issues/1",
+          "repository": "brgjr10/auto-issuez",
+          "created_at": "2026-11-29T20:31:57+00:00",
+          "updated_at": "2026-11-29T20:31:57+00:00",
+          "source_fingerprint": "dde93b28bd6a2a05",
+          "source_location_key": "/tmp/bug_hunt_repos/brgjr10/auto-issuez/.github/workflows/auto-issue.yml:40:yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+        },
+        "d106d0470c507353": {
+          "number": 2,
+          "title": "[semgrep] yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-a...",
+          "body": "\ud83d\udfe1 **Automated Bug Detection**\n\n**Tool:** `semgrep`\n**Rule:** `yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag`\n**Severity:** MEDIUM\n**File:** `/tmp/bug_hunt_repos/brgjr10/auto-issuez/.github/workflows/auto-issue.yml:47:9`\n\n**Message:**\nGitHub Actions step uses a mutable tag or branch reference. Tags and branch names can be silently repointed by the action owner, enabling supply-chain attacks \u2014 as seen in the trivy-action and kics-github-action compromises. Pin the reference to a full 40-character commit SHA instead, e.g. `uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608`.\n\n**Code Context:**\n``` \nrequires login\n```\n\n**Suggested Fix:**\n_No automatic fix suggestion available_\n\n**Confidence:** 100%\n\n---\n*Fingerprint:* `d106d0470c507353`\n*Location Key:* `/tmp/bug_hunt_repos/brgjr10/auto-issuez/.github/workflows/auto-issue.yml:47:yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag`\n*This issue was created automatically. It will be closed automatically when the underlying code issue is fixed.*\n",
+          "labels": [
+            "automated",
+            "bug",
+            "medium",
+            "semgrep"
+          ],
+          "state": "open",
+          "url": "https://github.com/brgjr10/auto-issuez/issues/2",
+          "repository": "brgjr10/auto-issuez",
+          "created_at": "2026-11-29T20:31:59+00:00",
+          "updated_at": "2026-11-29T20:31:59+00:00",
+          "source_fingerprint": "d106d0470c507353",
+          "source_location_key": "/tmp/bug_hunt_repos/brgjr10/auto-issuez/.github/workflows/auto-issue.yml:47:yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+        },
+        "7e63c831fd8128ac": {
+          "number": 3,
+          "title": "[semgrep] yaml.github-actions.security.gha-curl-pipe-shell.gha-curl-pipe-shell: A `run:` step pip...",
+          "body": "\ud83d\udfe0 **Automated Bug Detection**\n\n**Tool:** `semgrep`\n**Rule:** `yaml.github-actions.security.gha-curl-pipe-shell.gha-curl-pipe-shell`\n**Severity:** HIGH\n**File:** `/tmp/bug_hunt_repos/brgjr10/auto-issuez/.github/workflows/auto-issue.yml:81:9`\n\n**Message:**\nA `run:` step pipes the output of `curl` or `wget` directly into a shell interpreter. This is the \"curl | bash\" install pattern \u2014 if the remote server is compromised or the URL is hijacked, an attacker can execute arbitrary code in your CI runner. Consider downloading the file first, verifying its checksum or signature, and then executing it.\n\n**Code Context:**\n``` \nrequires login\n```\n\n**Suggested Fix:**\n_No automatic fix suggestion available_\n\n**Confidence:** 100%\n\n---\n*Fingerprint:* `7e63c831fd8128ac`\n*Location Key:* `/tmp/bug_hunt_repos/brgjr10/auto-issuez/.github/workflows/auto-issue.yml:81:yaml.github-actions.security.gha-curl-pipe-shell.gha-curl-pipe-shell`\n*This issue was created automatically. It will be closed automatically when the underlying code issue is fixed.*\n",
+          "labels": [
+            "automated",
+            "bug",
+            "high",
+            "semgrep"
+          ],
+          "state": "open",
+          "url": "https://github.com/brgjr10/auto-issuez/issues/3",
+          "repository": "brgjr10/auto-issuez",
+          "created_at": "2026-11-29T20:32:01+00:00",
+          "updated_at": "2026-11-29T20:32:01+00:00",
+          "source_fingerprint": "7e63c831fd8128ac",
+          "source_location_key": "/tmp/bug_hunt_repos/brgjr10/auto-issuez/.github/workflows/auto-issue.yml:81:yaml.github-actions.security.gha-curl-pipe-shell.gha-curl-pipe-shell"
+        },
+        "83f9b2bc33142410": {
+          "number": 4,
+          "title": "[semgrep] yaml.github-actions.security.run-shell-injection.run-shell-injection: Using variable in...",
+          "body": "\ud83d\udfe0 **Automated Bug Detection**\n\n**Tool:** `semgrep`\n**Rule:** `yaml.github-actions.security.run-shell-injection.run-shell-injection`\n**Severity:** HIGH\n**File:** `/tmp/bug_hunt_repos/brgjr10/auto-issuez/.github/workflows/auto-issue.yml:147:9`\n\n**Message:**\nUsing variable interpolation `${{...}}` with `github` context data in a `run:` step could allow an attacker to inject their own code into the runner. This would allow them to steal secrets and code. `github` context data can have arbitrary user input and should be treated as untrusted. Instead, use an intermediate environment variable with `env:` to store the data and use the environment variable in the `run:` script. Be sure to use double-quotes the environment variable, like this: \"$ENVVAR\".\n\n**Code Context:**\n``` \nrequires login\n```\n\n**Suggested Fix:**\n_No automatic fix suggestion available_\n\n**Confidence:** 100%\n\n---\n*Fingerprint:* `83f9b2bc33142410`\n*Location Key:* `/tmp/bug_hunt_repos/brgjr10/auto-issuez/.github/workflows/auto-issue.yml:147:yaml.github-actions.security.run-shell-injection.run-shell-injection`\n*This issue was created automatically. It will be closed automatically when the underlying code issue is fixed.*\n",
+          "labels": [
+            "automated",
+            "bug",
+            "high",
+            "semgrep"
+          ],
+          "state": "open",
+          "url": "https://github.com/brgjr10/auto-issuez/issues/4",
+          "repository": "brgjr10/auto-issuez",
+          "created_at": "2026-11-29T20:32:03+00:00",
+          "updated_at": "2026-11-29T20:32:03+00:00",
+          "source_fingerprint": "83f9b2bc33142410",
+          "source_location_key": "/tmp/bug_hunt_repos/brgjr10/auto-issuez/.github/workflows/auto-issue.yml:147:yaml.github-actions.security.run-shell-injection.run-shell-injection"
+        },
+        "468962b4cf898465": {
+          "number": 5,
+          "title": "[semgrep] yaml.github-actions.security.run-shell-injection.run-shell-injection: Using variable in...",
+          "body": "\ud83d\udfe0 **Automated Bug Detection**\n\n**Tool:** `semgrep`\n**Rule:** `yaml.github-actions.security.run-shell-injection.run-shell-injection`\n**Severity:** HIGH\n**File:** `/tmp/bug_hunt_repos/brgjr10/auto-issuez/.github/workflows/auto-issue.yml:159:9`\n\n**Message:**\nUsing variable interpolation `${{...}}` with `github` context data in a `run:` step could allow an attacker to inject their own code into the runner. This would allow them to steal secrets and code. `github` context data can have arbitrary user input and should be treated as untrusted. Instead, use an intermediate environment variable with `env:` to store the data and use the environment variable in the `run:` script. Be sure to use double-quotes the environment variable, like this: \"$ENVVAR\".\n\n**Code Context:**\n``` \nrequires login\n```\n\n**Suggested Fix:**\n_No automatic fix suggestion available_\n\n**Confidence:** 100%\n\n---\n*Fingerprint:* `468962b4cf898465`\n*Location Key:* `/tmp/bug_hunt_repos/brgjr10/auto-issuez/.github/workflows/auto-issue.yml:159:yaml.github-actions.security.run-shell-injection.run-shell-injection`\n*This issue was created automatically. It will be closed automatically when the underlying code issue is fixed.*\n",
+          "labels": [
+            "automated",
+            "bug",
+            "high",
+            "semgrep"
+          ],
+          "state": "open",
+          "url": "https://github.com/brgjr10/auto-issuez/issues/5",
+          "repository": "brgjr10/auto-issuez",
+          "created_at": "2026-11-29T20:32:04+00:00",
+          "updated_at": "2026-11-29T20:32:04+00:00",
+          "source_fingerprint": "468962b4cf898465",
+          "source_location_key": "/tmp/bug_hunt_repos/brgjr10/auto-issuez/.github/workflows/auto-issue.yml:159:yaml.github-actions.security.run-shell-injection.run-shell-injection"
+        },
+        "e8de3a3dd6c6cb27": {
+          "number": 6,
+          "title": "[semgrep] yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-a...",
+          "body": "\ud83d\udfe1 **Automated Bug Detection**\n\n**Tool:** `semgrep`\n**Rule:** `yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag`\n**Severity:** MEDIUM\n**File:** `/tmp/bug_hunt_repos/brgjr10/auto-issuez/.github/workflows/auto-issue.yml:187:9`\n\n**Message:**\nGitHub Actions step uses a mutable tag or branch reference. Tags and branch names can be silently repointed by the action owner, enabling supply-chain attacks \u2014 as seen in the trivy-action and kics-github-action compromises. Pin the reference to a full 40-character commit SHA instead, e.g. `uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608`.\n\n**Code Context:**\n``` \nrequires login\n```\n\n**Suggested Fix:**\n_No automatic fix suggestion available_\n\n**Confidence:** 100%\n\n---\n*Fingerprint:* `e8de3a3dd6c6cb27`\n*Location Key:* `/tmp/bug_hunt_repos/brgjr10/auto-issuez/.github/workflows/auto-issue.yml:187:yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag`\n*This issue was created automatically. It will be closed automatically when the underlying code issue is fixed.*\n",
+          "labels": [
+            "automated",
+            "bug",
+            "medium",
+            "semgrep"
+          ],
+          "state": "open",
+          "url": "https://github.com/brgjr10/auto-issuez/issues/6",
+          "repository": "brgjr10/auto-issuez",
+          "created_at": "2026-11-29T20:32:06+00:00",
+          "updated_at": "2026-11-29T20:32:06+00:00",
+          "source_fingerprint": "e8de3a3dd6c6cb27",
+          "source_location_key": "/tmp/bug_hunt_repos/brgjr10/auto-issuez/.github/workflows/auto-issue.yml:187:yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+        },
+        "3d2310991b130592": {
+          "number": 7,
+          "title": "[shellcheck] SC2148: Tips depend on target shell and yours is unknown. Add a shebang or a 'shell'...",
+          "body": "\ud83d\udfe0 **Automated Bug Detection**\n\n**Tool:** `shellcheck`\n**Rule:** `SC2148`\n**Severity:** HIGH\n**File:** `setup_docker.sh:1:1`\n\n**Message:**\nTips depend on target shell and yours is unknown. Add a shebang or a 'shell' directive.\n\n**Code Context:**\n``` \nN/A\n```\n\n**Suggested Fix:**\n_No automatic fix suggestion available_\n\n**Confidence:** 100%\n\n---\n*Fingerprint:* `3d2310991b130592`\n*Location Key:* `setup_docker.sh:1:SC2148`\n*This issue was created automatically. It will be closed automatically when the underlying code issue is fixed.*\n",
+          "labels": [
+            "automated",
+            "bug",
+            "high",
+            "shellcheck"
+          ],
+          "state": "open",
+          "url": "https://github.com/brgjr10/auto-issuez/issues/7",
+          "repository": "brgjr10/auto-issuez",
+          "created_at": "2026-11-29T20:32:08+00:00",
+          "updated_at": "2026-11-29T20:32:08+00:00",
+          "source_fingerprint": "3d2310991b130592",
+          "source_location_key": "setup_docker.sh:1:SC2148"
+        },
+        "391a812ac943dd1a": {
+          "number": 8,
+          "title": "[shellcheck] SC2289: This is interpreted as a command name containing a linefeed. Double check sy...",
+          "body": "\ud83d\udfe0 **Automated Bug Detection**\n\n**Tool:** `shellcheck`\n**Rule:** `SC2289`\n**Severity:** HIGH\n**File:** `setup_docker.sh:1:1`\n\n**Message:**\nThis is interpreted as a command name containing a linefeed. Double check syntax.\n\n**Code Context:**\n``` \nN/A\n```\n\n**Suggested Fix:**\n_No automatic fix suggestion available_\n\n**Confidence:** 100%\n\n---\n*Fingerprint:* `391a812ac943dd1a`\n*Location Key:* `setup_docker.sh:1:SC2289`\n*This issue was created automatically. It will be closed automatically when the underlying code issue is fixed.*\n",
+          "labels": [
+            "automated",
+            "bug",
+            "high",
+            "shellcheck"
+          ],
+          "state": "open",
+          "url": "https://github.com/brgjr10/auto-issuez/issues/8",
+          "repository": "brgjr10/auto-issuez",
+          "created_at": "2026-11-29T20:32:10+00:00",
+          "updated_at": "2026-11-29T20:32:10+00:00",
+          "source_fingerprint": "391a812ac943dd1a",
+          "source_location_key": "setup_docker.sh:1:SC2289"
+        },
+        "5755581b5493b3f7": {
+          "number": 9,
+          "title": "[radon] CC001: High cyclomatic complexity (13) in create_fix_pr",
+          "body": "\ud83d\udfe1 **Automated Bug Detection**\n\n**Tool:** `radon`\n**Rule:** `CC001`\n**Severity:** MEDIUM\n**File:** `bug_hunter/auto_fix.py:81:0`\n\n**Message:**\nHigh cyclomatic complexity (13) in create_fix_pr\n\n**Code Context:**\n``` \nN/A\n```\n\n**Suggested Fix:**\n_No automatic fix suggestion available_\n\n**Confidence:** 100%\n\n---\n*Fingerprint:* `5755581b5493b3f7`\n*Location Key:* `bug_hunter/auto_fix.py:81:CC001`\n*This issue was created automatically. It will be closed automatically when the underlying code issue is fixed.*\n",
+          "labels": [
+            "automated",
+            "bug",
+            "medium",
+            "radon"
+          ],
+          "state": "open",
+          "url": "https://github.com/brgjr10/auto-issuez/issues/9",
+          "repository": "brgjr10/auto-issuez",
+          "created_at": "2026-11-29T20:32:12+00:00",
+          "updated_at": "2026-11-29T20:32:12+00:00",
+          "source_fingerprint": "5755581b5493b3f7",
+          "source_location_key": "bug_hunter/auto_fix.py:81:CC001"
+        },
+        "ef9931f235b3e2e4": {
+          "number": 10,
+          "title": "[radon] CC001: High cyclomatic complexity (14) in RadonScanner",
+          "body": "\ud83d\udfe1 **Automated Bug Detection**\n\n**Tool:** `radon`\n**Rule:** `CC001`\n**Severity:** MEDIUM\n**File:** `bug_hunter/scanners.py:663:0`\n\n**Message:**\nHigh cyclomatic complexity (14) in RadonScanner\n\n**Code Context:**\n``` \nN/A\n```\n\n**Suggested Fix:**\n_No automatic fix suggestion available_\n\n**Confidence:** 100%\n\n---\n*Fingerprint:* `ef9931f235b3e2e4`\n*Location Key:* `bug_hunter/scanners.py:663:CC001`\n*This issue was created automatically. It will be closed automatically when the underlying code issue is fixed.*\n",
+          "labels": [
+            "automated",
+            "bug",
+            "medium",
+            "radon"
+          ],
+          "state": "open",
+          "url": "https://github.com/brgjr10/auto-issuez/issues/10",
+          "repository": "brgjr10/auto-issuez",
+          "created_at": "2026-11-29T20:32:14+00:00",
+          "updated_at": "2026-11-29T20:32:14+00:00",
+          "source_fingerprint": "ef9931f235b3e2e4",
+          "source_location_key": "bug_hunter/scanners.py:663:CC001"
+        },
+        "85cc8e8e51cb1074": {
+          "number": 11,
+          "title": "[radon] CC001: High cyclomatic complexity (13) in scan",
+          "body": "\ud83d\udfe1 **Automated Bug Detection**\n\n**Tool:** `radon`\n**Rule:** `CC001`\n**Severity:** MEDIUM\n**File:** `bug_hunter/scanners.py:666:0`\n\n**Message:**\nHigh cyclomatic complexity (13) in scan\n\n**Code Context:**\n``` \nN/A\n```\n\n**Suggested Fix:**\n_No automatic fix suggestion available_\n\n**Confidence:** 100%\n\n---\n*Fingerprint:* `85cc8e8e51cb1074`\n*Location Key:* `bug_hunter/scanners.py:666:CC001`\n*This issue was created automatically. It will be closed automatically when the underlying code issue is fixed.*\n",
+          "labels": [
+            "automated",
+            "bug",
+            "medium",
+            "radon"
+          ],
+          "state": "open",
+          "url": "https://github.com/brgjr10/auto-issuez/issues/11",
+          "repository": "brgjr10/auto-issuez",
+          "created_at": "2026-11-29T20:32:16+00:00",
+          "updated_at": "2026-11-29T20:32:16+00:00",
+          "source_fingerprint": "85cc8e8e51cb1074",
+          "source_location_key": "bug_hunter/scanners.py:666:CC001"
+        },
+        "3a6eeb1232e572c8": {
+          "number": 12,
+          "title": "[radon] CC001: High cyclomatic complexity (37) in _scan_repository",
+          "body": "\ud83d\udfe0 **Automated Bug Detection**\n\n**Tool:** `radon`\n**Rule:** `CC001`\n**Severity:** HIGH\n**File:** `bug_hunter/main.py:155:0`\n\n**Message:**\nHigh cyclomatic complexity (37) in _scan_repository\n\n**Code Context:**\n``` \nN/A\n```\n\n**Suggested Fix:**\n_No automatic fix suggestion available_\n\n**Confidence:** 100%\n\n---\n*Fingerprint:* `3a6eeb1232e572c8`\n*Location Key:* `bug_hunter/main.py:155:CC001`\n*This issue was created automatically. It will be closed automatically when the underlying code issue is fixed.*\n",
+          "labels": [
+            "automated",
+            "bug",
+            "high",
+            "radon"
+          ],
+          "state": "open",
+          "url": "https://github.com/brgjr10/auto-issuez/issues/12",
+          "repository": "brgjr10/auto-issuez",
+          "created_at": "2026-11-29T20:32:17+00:00",
+          "updated_at": "2026-11-29T20:32:17+00:00",
+          "source_fingerprint": "3a6eeb1232e572c8",
+          "source_location_key": "bug_hunter/main.py:155:CC001"
+        },
+        "2cbd5d809372ce2d": {
+          "number": 13,
+          "title": "[radon] CC001: High cyclomatic complexity (14) in BugHunter",
+          "body": "\ud83d\udfe1 **Automated Bug Detection**\n\n**Tool:** `radon`\n**Rule:** `CC001`\n**Severity:** MEDIUM\n**File:** `bug_hunter/main.py:44:0`\n\n**Message:**\nHigh cyclomatic complexity (14) in BugHunter\n\n**Code Context:**\n``` \nN/A\n```\n\n**Suggested Fix:**\n_No automatic fix suggestion available_\n\n**Confidence:** 100%\n\n---\n*Fingerprint:* `2cbd5d809372ce2d`\n*Location Key:* `bug_hunter/main.py:44:CC001`\n*This issue was created automatically. It will be closed automatically when the underlying code issue is fixed.*\n",
+          "labels": [
+            "automated",
+            "bug",
+            "medium",
+            "radon"
+          ],
+          "state": "open",
+          "url": "https://github.com/brgjr10/auto-issuez/issues/13",
+          "repository": "brgjr10/auto-issuez",
+          "created_at": "2026-11-29T20:32:19+00:00",
+          "updated_at": "2026-11-29T20:32:19+00:00",
+          "source_fingerprint": "2cbd5d809372ce2d",
+          "source_location_key": "bug_hunter/main.py:44:CC001"
+        },
+        "f0aeff458521bc5e": {
+          "number": 14,
+          "title": "[radon] MI001: Low maintainability index (4.9)",
+          "body": "\ud83d\udfe1 **Automated Bug Detection**\n\n**Tool:** `radon`\n**Rule:** `MI001`\n**Severity:** MEDIUM\n**File:** `bug_hunter/scanners.py:0:0`\n\n**Message:**\nLow maintainability index (4.9)\n\n**Code Context:**\n``` \nN/A\n```\n\n**Suggested Fix:**\n_No automatic fix suggestion available_\n\n**Confidence:** 100%\n\n---\n*Fingerprint:* `f0aeff458521bc5e`\n*Location Key:* `bug_hunter/scanners.py:0:MI001`\n*This issue was created automatically. It will be closed automatically when the underlying code issue is fixed.*\n",
+          "labels": [
+            "automated",
+            "bug",
+            "medium",
+            "radon"
+          ],
+          "state": "open",
+          "url": "https://github.com/brgjr10/auto-issuez/issues/14",
+          "repository": "brgjr10/auto-issuez",
+          "created_at": "2026-11-29T20:32:21+00:00",
+          "updated_at": "2026-11-29T20:32:21+00:00",
+          "source_fingerprint": "f0aeff458521bc5e",
+          "source_location_key": "bug_hunter/scanners.py:0:MI001"
+        },
+        "68c3344ed8af5cd0": {
+          "number": 15,
+          "title": "[sbom] SBOM-MISSING-LICENSE: Package aiodns 3.6.1 has no license declared",
+          "body": "\ud83d\udfe1 **Automated Bug Detection**\n\n**Tool:** `sbom`\n**Rule:** `SBOM-MISSING-LICENSE`\n**Severity:** MEDIUM\n**File:** `SBOM/pypi:0:0`\n\n**Message:**\nPackage aiodns 3.6.1 has no license declared\n\n**Code Context:**\n``` \nN/A\n```\n\n**Suggested Fix:**\n_No automatic fix suggestion available_\n\n**Confidence:** 100%\n\n---\n*Fingerprint:* `68c3344ed8af5cd0`\n*Location Key:* `SBOM/pypi:0:SBOM-MISSING-LICENSE`\n*This issue was created automatically. It will be closed automatically when the underlying code issue is fixed.*\n",
+          "labels": [
+            "automated",
+            "bug",
+            "medium",
+            "sbom"
+          ],
+          "state": "open",
+          "url": "https://github.com/brgjr10/auto-issuez/issues/15",
+          "repository": "brgjr10/auto-issuez",
+          "created_at": "2026-11-29T20:32:23+00:00",
+          "updated_at": "2026-11-29T20:32:23+00:00",
+          "source_fingerprint": "68c3344ed8af5cd0",
+          "source_location_key": "SBOM/pypi:0:SBOM-MISSING-LICENSE"
+        },
+        "617e5a0d53138d6d": {
+          "number": 16,
+          "title": "[sbom] SBOM-MISSING-LICENSE: Package aiohappyeyeballs 2.7.1 has no license declared",
+          "body": "\ud83d\udfe1 **Automated Bug Detection**\n\n**Tool:** `sbom`\n**Rule:** `SBOM-MISSING-LICENSE`\n**Severity:** MEDIUM\n**File:** `SBOM/pypi:0:0`\n\n**Message:**\nPackage aiohappyeyeballs 2.7.1 has no license declared\n\n**Code Context:**\n``` \nN/A\n```\n\n**Suggested Fix:**\n_No automatic fix suggestion available_\n\n**Confidence:** 100%\n\n---\n*Fingerprint:* `617e5a0d53138d6d`\n*Location Key:* `SBOM/pypi:0:SBOM-MISSING-LICENSE`\n*This issue was created automatically. It will be closed automatically when the underlying code issue is fixed.*\n",
+          "labels": [
+            "automated",
+            "bug",
+            "medium",
+            "sbom"
+          ],
+          "state": "open",
+          "url": "https://github.com/brgjr10/auto-issuez/issues/16",
+          "repository": "brgjr10/auto-issuez",
+          "created_at": "2026-11-29T20:32:24+00:00",
+          "updated_at": "2026-11-29T20:32:24+00:00",
+          "source_fingerprint": "617e5a0d53138d6d",
+          "source_location_key": "SBOM/pypi:0:SBOM-MISSING-LICENSE"
+        },
+        "5d99455cdf9cba83": {
+          "number": 17,
+          "title": "[sbom] SBOM-MISSING-LICENSE: Package aiohttp 3.14.5 has no license declared",
+          "body": "\ud83d\udfe1 **Automated Bug Detection**\n\n**Tool:** `sbom`\n**Rule:** `SBOM-MISSING-LICENSE`\n**Severity:** MEDIUM\n**File:** `SBOM/pypi:0:0`\n\n**Message:**\nPackage aiohttp 3.14.5 has no license declared\n\n**Code Context:**\n``` \nN/A\n```\n\n**Suggested Fix:**\n_No automatic fix suggestion available_\n\n**Confidence:** 100%\n\n---\n*Fingerprint:* `5d99455cdf9cba83`\n*Location Key:* `SBOM/pypi:0:SBOM-MISSING-LICENSE`\n*This issue was created automatically. It will be closed automatically when the underlying code issue is fixed.*\n",
+          "labels": [
+            "automated",
+            "bug",
+            "medium",
+            "sbom"
+          ],
+          "state": "open",
+          "url": "https://github.com/brgjr10/auto-issuez/issues/17",
+          "repository": "brgjr10/auto-issuez",
+          "created_at": "2026-11-29T20:32:26+00:00",
+          "updated_at": "2026-11-29T20:32:26+00:00",
+          "source_fingerprint": "5d99455cdf9cba83",
+          "source_location_key": "SBOM/pypi:0:SBOM-MISSING-LICENSE"
+        },
+        "bf7fe80a82b8468c": {
+          "number": 18,
+          "title": "[sbom] SBOM-MISSING-LICENSE: Package aiomultiprocess 0.9.1 has no license declared",
+          "body": "\ud83d\udfe1 **Automated Bug Detection**\n\n**Tool:** `sbom`\n**Rule:** `SBOM-MISSING-LICENSE`\n**Severity:** MEDIUM\n**File:** `SBOM/pypi:0:0`\n\n**Message:**\nPackage aiomultiprocess 0.9.1 has no license declared\n\n**Code Context:**\n``` \nN/A\n```\n\n**Suggested Fix:**\n_No automatic fix suggestion available_\n\n**Confidence:** 100%\n\n---\n*Fingerprint:* `bf7fe80a82b8468c`\n*Location Key:* `SBOM/pypi:0:SBOM-MISSING-LICENSE`\n*This issue was created automatically. It will be closed automatically when the underlying code issue is fixed.*\n",
+          "labels": [
+            "automated",
+            "bug",
+            "medium",
+            "sbom"
+          ],
+          "state": "open",
+          "url": "https://github.com/brgjr10/auto-issuez/issues/18",
+          "repository": "brgjr10/auto-issuez",
+          "created_at": "2026-11-29T20:32:28+00:00",
+          "updated_at": "2026-11-29T20:32:28+00:00",
+          "source_fingerprint": "bf7fe80a82b8468c",
+          "source_location_key": "SBOM/pypi:0:SBOM-MISSING-LICENSE"
+        },
+        "a416c40d673dd642": {
+          "number": 19,
+          "title": "[sbom] SBOM-MISSING-LICENSE: Package aiosignal 1.4.0 has no license declared",
+          "body": "\ud83d\udfe1 **Automated Bug Detection**\n\n**Tool:** `sbom`\n**Rule:** `SBOM-MISSING-LICENSE`\n**Severity:** MEDIUM\n**File:** `SBOM/pypi:0:0`\n\n**Message:**\nPackage aiosignal 1.4.0 has no license declared\n\n**Code Context:**\n``` \nN/A\n```\n\n**Suggested Fix:**\n_No automatic fix suggestion available_\n\n**Confidence:** 100%\n\n---\n*Fingerprint:* `a416c40d673dd642`\n*Location Key:* `SBOM/pypi:0:SBOM-MISSING-LICENSE`\n*This issue was created automatically. It will be closed automatically when the underlying code issue is fixed.*\n",
+          "labels": [
+            "automated",
+            "bug",
+            "medium",
+            "sbom"
+          ],
+          "state": "open",
+          "url": "https://github.com/brgjr10/auto-issuez/issues/19",
+          "repository": "brgjr10/auto-issuez",
+          "created_at": "2026-11-29T20:32:30+00:00",
+          "updated_at": "2026-11-29T20:32:30+00:00",
+          "source_fingerprint": "a416c40d673dd642",
+          "source_location_key": "SBOM/pypi:0:SBOM-MISSING-LICENSE"
+        },
+        "8a9a38b30f27819c": {
+          "number": 20,
+          "title": "[provenance] PROVENANCE-MISSING: No supply chain provenance/attestation files found",
+          "body": "\ud83d\udfe2 **Automated Bug Detection**\n\n**Tool:** `provenance`\n**Rule:** `PROVENANCE-MISSING`\n**Severity:** LOW\n**File:** `.:0:0`\n\n**Message:**\nNo supply chain provenance/attestation files found\n\n**Code Context:**\n``` \nN/A\n```\n\n**Suggested Fix:**\n_No automatic fix suggestion available_\n\n**Confidence:** 100%\n\n---\n*Fingerprint:* `8a9a38b30f27819c`\n*Location Key:* `.:0:PROVENANCE-MISSING`\n*This issue was created automatically. It will be closed automatically when the underlying code issue is fixed.*\n",
+          "labels": [
+            "automated",
+            "bug",
+            "low",
+            "provenance"
+          ],
+          "state": "open",
+          "url": "https://github.com/brgjr10/auto-issuez/issues/20",
+          "repository": "brgjr10/auto-issuez",
+          "created_at": "2026-11-29T20:33:58+00:00",
+          "updated_at": "2026-11-29T20:33:58+00:00",
+          "source_fingerprint": "8a9a38b30f27819c",
+          "source_location_key": ".:0:PROVENANCE-MISSING"
+        },
+        "8cc87289aec017cc": {
+          "number": 21,
+          "title": "[provenance] SLSA-MISSING: No SLSA configuration found",
+          "body": "\ud83d\udfe2 **Automated Bug Detection**\n\n**Tool:** `provenance`\n**Rule:** `SLSA-MISSING`\n**Severity:** LOW\n**File:** `.:0:0`\n\n**Message:**\nNo SLSA configuration found\n\n**Code Context:**\n``` \nN/A\n```\n\n**Suggested Fix:**\n_No automatic fix suggestion available_\n\n**Confidence:** 100%\n\n---\n*Fingerprint:* `8cc87289aec017cc`\n*Location Key:* `.:0:SLSA-MISSING`\n*This issue was created automatically. It will be closed automatically when the underlying code issue is fixed.*\n",
+          "labels": [
+            "automated",
+            "bug",
+            "low",
+            "provenance"
+          ],
+          "state": "open",
+          "url": "https://github.com/brgjr10/auto-issuez/issues/21",
+          "repository": "brgjr10/auto-issuez",
+          "created_at": "2026-11-29T20:34:00+00:00",
+          "updated_at": "2026-11-29T20:34:00+00:00",
+          "source_fingerprint": "8cc87289aec017cc",
+          "source_location_key": ".:0:SLSA-MISSING"
+        },
+        "dfdb15ebd22e7ad9": {
+          "number": 22,
+          "title": "[provenance] SIGSTORE-MISSING: No Sigstore/cosign signing configuration found",
+          "body": "\ud83d\udfe2 **Automated Bug Detection**\n\n**Tool:** `provenance`\n**Rule:** `SIGSTORE-MISSING`\n**Severity:** LOW\n**File:** `.:0:0`\n\n**Message:**\nNo Sigstore/cosign signing configuration found\n\n**Code Context:**\n``` \nN/A\n```\n\n**Suggested Fix:**\n_No automatic fix suggestion available_\n\n**Confidence:** 100%\n\n---\n*Fingerprint:* `dfdb15ebd22e7ad9`\n*Location Key:* `.:0:SIGSTORE-MISSING`\n*This issue was created automatically. It will be closed automatically when the underlying code issue is fixed.*\n",
+          "labels": [
+            "automated",
+            "bug",
+            "low",
+            "provenance"
+          ],
+          "state": "open",
+          "url": "https://github.com/brgjr10/auto-issuez/issues/22",
+          "repository": "brgjr10/auto-issuez",
+          "created_at": "2026-11-29T20:34:02+00:00",
+          "updated_at": "2026-11-29T20:34:02+00:00",
+          "source_fingerprint": "dfdb15ebd22e7ad9",
+          "source_location_key": ".:0:SIGSTORE-MISSING"
+        }
+      },
+      "last_scan": "2026-11-29T20:34:02.499178",
+      "last_commit_sha": "6fde0227118ed72d6757fcf3cc3a40bffb731a09"
     },
     "brgjr10/api-proxy-tracker": {
       "repo_full_name": "brgjr10/api-proxy-tracker",
-      "known_issues": {},
-      "last_scan": "2026-11-29T18:04:00.263598",
-      "last_commit_sha": "7c9e10dc0fb48aac6a8d24b874818d7634d37d64"
+      "known_issues": {
+        "67cdbe273b39696f": {
+          "number": 17,
+          "title": "[semgrep] yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-a...",
+          "body": "\ud83d\udfe1 **Automated Bug Detection**\n\n**Tool:** `semgrep`\n**Rule:** `yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag`\n**Severity:** MEDIUM\n**File:** `/tmp/bug_hunt_repos/brgjr10/api-proxy-tracker/.github/workflows/ci.yml:17:9`\n\n**Message:**\nGitHub Actions step uses a mutable tag or branch reference. Tags and branch names can be silently repointed by the action owner, enabling supply-chain attacks \u2014 as seen in the trivy-action and kics-github-action compromises. Pin the reference to a full 40-character commit SHA instead, e.g. `uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608`.\n\n**Code Context:**\n``` \nrequires login\n```\n\n**Suggested Fix:**\n_No automatic fix suggestion available_\n\n**Confidence:** 100%\n\n---\n*Fingerprint:* `67cdbe273b39696f`\n*Location Key:* `/tmp/bug_hunt_repos/brgjr10/api-proxy-tracker/.github/workflows/ci.yml:17:yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag`\n*This issue was created automatically. It will be closed automatically when the underlying code issue is fixed.*\n",
+          "labels": [
+            "automated",
+            "bug",
+            "medium",
+            "semgrep"
+          ],
+          "state": "open",
+          "url": "https://github.com/brgjr10/api-proxy-tracker/issues/17",
+          "repository": "brgjr10/api-proxy-tracker",
+          "created_at": "2026-11-29T20:35:21+00:00",
+          "updated_at": "2026-11-29T20:35:21+00:00",
+          "source_fingerprint": "67cdbe273b39696f",
+          "source_location_key": "/tmp/bug_hunt_repos/brgjr10/api-proxy-tracker/.github/workflows/ci.yml:17:yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+        },
+        "96bbdd641f4ecaa3": {
+          "number": 18,
+          "title": "[semgrep] yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-a...",
+          "body": "\ud83d\udfe1 **Automated Bug Detection**\n\n**Tool:** `semgrep`\n**Rule:** `yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag`\n**Severity:** MEDIUM\n**File:** `/tmp/bug_hunt_repos/brgjr10/api-proxy-tracker/.github/workflows/ci.yml:20:9`\n\n**Message:**\nGitHub Actions step uses a mutable tag or branch reference. Tags and branch names can be silently repointed by the action owner, enabling supply-chain attacks \u2014 as seen in the trivy-action and kics-github-action compromises. Pin the reference to a full 40-character commit SHA instead, e.g. `uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608`.\n\n**Code Context:**\n``` \nrequires login\n```\n\n**Suggested Fix:**\n_No automatic fix suggestion available_\n\n**Confidence:** 100%\n\n---\n*Fingerprint:* `96bbdd641f4ecaa3`\n*Location Key:* `/tmp/bug_hunt_repos/brgjr10/api-proxy-tracker/.github/workflows/ci.yml:20:yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag`\n*This issue was created automatically. It will be closed automatically when the underlying code issue is fixed.*\n",
+          "labels": [
+            "automated",
+            "bug",
+            "medium",
+            "semgrep"
+          ],
+          "state": "open",
+          "url": "https://github.com/brgjr10/api-proxy-tracker/issues/18",
+          "repository": "brgjr10/api-proxy-tracker",
+          "created_at": "2026-11-29T20:35:23+00:00",
+          "updated_at": "2026-11-29T20:35:23+00:00",
+          "source_fingerprint": "96bbdd641f4ecaa3",
+          "source_location_key": "/tmp/bug_hunt_repos/brgjr10/api-proxy-tracker/.github/workflows/ci.yml:20:yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+        },
+        "b7d00aca31e4a8cc": {
+          "number": 19,
+          "title": "[semgrep] yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-a...",
+          "body": "\ud83d\udfe1 **Automated Bug Detection**\n\n**Tool:** `semgrep`\n**Rule:** `yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag`\n**Severity:** MEDIUM\n**File:** `/tmp/bug_hunt_repos/brgjr10/api-proxy-tracker/.github/workflows/ci.yml:47:9`\n\n**Message:**\nGitHub Actions step uses a mutable tag or branch reference. Tags and branch names can be silently repointed by the action owner, enabling supply-chain attacks \u2014 as seen in the trivy-action and kics-github-action compromises. Pin the reference to a full 40-character commit SHA instead, e.g. `uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608`.\n\n**Code Context:**\n``` \nrequires login\n```\n\n**Suggested Fix:**\n_No automatic fix suggestion available_\n\n**Confidence:** 100%\n\n---\n*Fingerprint:* `b7d00aca31e4a8cc`\n*Location Key:* `/tmp/bug_hunt_repos/brgjr10/api-proxy-tracker/.github/workflows/ci.yml:47:yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag`\n*This issue was created automatically. It will be closed automatically when the underlying code issue is fixed.*\n",
+          "labels": [
+            "automated",
+            "bug",
+            "medium",
+            "semgrep"
+          ],
+          "state": "open",
+          "url": "https://github.com/brgjr10/api-proxy-tracker/issues/19",
+          "repository": "brgjr10/api-proxy-tracker",
+          "created_at": "2026-11-29T20:35:24+00:00",
+          "updated_at": "2026-11-29T20:35:24+00:00",
+          "source_fingerprint": "b7d00aca31e4a8cc",
+          "source_location_key": "/tmp/bug_hunt_repos/brgjr10/api-proxy-tracker/.github/workflows/ci.yml:47:yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+        },
+        "9d0a9a69dee7fad8": {
+          "number": 20,
+          "title": "[semgrep] yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-a...",
+          "body": "\ud83d\udfe1 **Automated Bug Detection**\n\n**Tool:** `semgrep`\n**Rule:** `yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag`\n**Severity:** MEDIUM\n**File:** `/tmp/bug_hunt_repos/brgjr10/api-proxy-tracker/.github/workflows/ci.yml:50:9`\n\n**Message:**\nGitHub Actions step uses a mutable tag or branch reference. Tags and branch names can be silently repointed by the action owner, enabling supply-chain attacks \u2014 as seen in the trivy-action and kics-github-action compromises. Pin the reference to a full 40-character commit SHA instead, e.g. `uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608`.\n\n**Code Context:**\n``` \nrequires login\n```\n\n**Suggested Fix:**\n_No automatic fix suggestion available_\n\n**Confidence:** 100%\n\n---\n*Fingerprint:* `9d0a9a69dee7fad8`\n*Location Key:* `/tmp/bug_hunt_repos/brgjr10/api-proxy-tracker/.github/workflows/ci.yml:50:yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag`\n*This issue was created automatically. It will be closed automatically when the underlying code issue is fixed.*\n",
+          "labels": [
+            "automated",
+            "bug",
+            "medium",
+            "semgrep"
+          ],
+          "state": "open",
+          "url": "https://github.com/brgjr10/api-proxy-tracker/issues/20",
+          "repository": "brgjr10/api-proxy-tracker",
+          "created_at": "2026-11-29T20:35:26+00:00",
+          "updated_at": "2026-11-29T20:35:26+00:00",
+          "source_fingerprint": "9d0a9a69dee7fad8",
+          "source_location_key": "/tmp/bug_hunt_repos/brgjr10/api-proxy-tracker/.github/workflows/ci.yml:50:yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+        },
+        "9c3f38cd4e891765": {
+          "number": 21,
+          "title": "[semgrep] yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-a...",
+          "body": "\ud83d\udfe1 **Automated Bug Detection**\n\n**Tool:** `semgrep`\n**Rule:** `yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag`\n**Severity:** MEDIUM\n**File:** `/tmp/bug_hunt_repos/brgjr10/api-proxy-tracker/.github/workflows/ci.yml:63:9`\n\n**Message:**\nGitHub Actions step uses a mutable tag or branch reference. Tags and branch names can be silently repointed by the action owner, enabling supply-chain attacks \u2014 as seen in the trivy-action and kics-github-action compromises. Pin the reference to a full 40-character commit SHA instead, e.g. `uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608`.\n\n**Code Context:**\n``` \nrequires login\n```\n\n**Suggested Fix:**\n_No automatic fix suggestion available_\n\n**Confidence:** 100%\n\n---\n*Fingerprint:* `9c3f38cd4e891765`\n*Location Key:* `/tmp/bug_hunt_repos/brgjr10/api-proxy-tracker/.github/workflows/ci.yml:63:yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag`\n*This issue was created automatically. It will be closed automatically when the underlying code issue is fixed.*\n",
+          "labels": [
+            "automated",
+            "bug",
+            "medium",
+            "semgrep"
+          ],
+          "state": "open",
+          "url": "https://github.com/brgjr10/api-proxy-tracker/issues/21",
+          "repository": "brgjr10/api-proxy-tracker",
+          "created_at": "2026-11-29T20:35:28+00:00",
+          "updated_at": "2026-11-29T20:35:28+00:00",
+          "source_fingerprint": "9c3f38cd4e891765",
+          "source_location_key": "/tmp/bug_hunt_repos/brgjr10/api-proxy-tracker/.github/workflows/ci.yml:63:yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+        },
+        "002cb42d9703f0e8": {
+          "number": 22,
+          "title": "[semgrep] yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-a...",
+          "body": "\ud83d\udfe1 **Automated Bug Detection**\n\n**Tool:** `semgrep`\n**Rule:** `yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag`\n**Severity:** MEDIUM\n**File:** `/tmp/bug_hunt_repos/brgjr10/api-proxy-tracker/.github/workflows/ci.yml:86:9`\n\n**Message:**\nGitHub Actions step uses a mutable tag or branch reference. Tags and branch names can be silently repointed by the action owner, enabling supply-chain attacks \u2014 as seen in the trivy-action and kics-github-action compromises. Pin the reference to a full 40-character commit SHA instead, e.g. `uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608`.\n\n**Code Context:**\n``` \nrequires login\n```\n\n**Suggested Fix:**\n_No automatic fix suggestion available_\n\n**Confidence:** 100%\n\n---\n*Fingerprint:* `002cb42d9703f0e8`\n*Location Key:* `/tmp/bug_hunt_repos/brgjr10/api-proxy-tracker/.github/workflows/ci.yml:86:yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag`\n*This issue was created automatically. It will be closed automatically when the underlying code issue is fixed.*\n",
+          "labels": [
+            "automated",
+            "bug",
+            "medium",
+            "semgrep"
+          ],
+          "state": "open",
+          "url": "https://github.com/brgjr10/api-proxy-tracker/issues/22",
+          "repository": "brgjr10/api-proxy-tracker",
+          "created_at": "2026-11-29T20:35:30+00:00",
+          "updated_at": "2026-11-29T20:35:30+00:00",
+          "source_fingerprint": "002cb42d9703f0e8",
+          "source_location_key": "/tmp/bug_hunt_repos/brgjr10/api-proxy-tracker/.github/workflows/ci.yml:86:yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+        },
+        "e203d07ff87c03a2": {
+          "number": 23,
+          "title": "[semgrep] yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-a...",
+          "body": "\ud83d\udfe1 **Automated Bug Detection**\n\n**Tool:** `semgrep`\n**Rule:** `yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag`\n**Severity:** MEDIUM\n**File:** `/tmp/bug_hunt_repos/brgjr10/api-proxy-tracker/.github/workflows/ci.yml:123:9`\n\n**Message:**\nGitHub Actions step uses a mutable tag or branch reference. Tags and branch names can be silently repointed by the action owner, enabling supply-chain attacks \u2014 as seen in the trivy-action and kics-github-action compromises. Pin the reference to a full 40-character commit SHA instead, e.g. `uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608`.\n\n**Code Context:**\n``` \nrequires login\n```\n\n**Suggested Fix:**\n_No automatic fix suggestion available_\n\n**Confidence:** 100%\n\n---\n*Fingerprint:* `e203d07ff87c03a2`\n*Location Key:* `/tmp/bug_hunt_repos/brgjr10/api-proxy-tracker/.github/workflows/ci.yml:123:yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag`\n*This issue was created automatically. It will be closed automatically when the underlying code issue is fixed.*\n",
+          "labels": [
+            "automated",
+            "bug",
+            "medium",
+            "semgrep"
+          ],
+          "state": "open",
+          "url": "https://github.com/brgjr10/api-proxy-tracker/issues/23",
+          "repository": "brgjr10/api-proxy-tracker",
+          "created_at": "2026-11-29T20:35:32+00:00",
+          "updated_at": "2026-11-29T20:35:32+00:00",
+          "source_fingerprint": "e203d07ff87c03a2",
+          "source_location_key": "/tmp/bug_hunt_repos/brgjr10/api-proxy-tracker/.github/workflows/ci.yml:123:yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+        },
+        "de1b8d5a37b56048": {
+          "number": 24,
+          "title": "[semgrep] yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-a...",
+          "body": "\ud83d\udfe1 **Automated Bug Detection**\n\n**Tool:** `semgrep`\n**Rule:** `yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag`\n**Severity:** MEDIUM\n**File:** `/tmp/bug_hunt_repos/brgjr10/api-proxy-tracker/.github/workflows/ci.yml:129:9`\n\n**Message:**\nGitHub Actions step uses a mutable tag or branch reference. Tags and branch names can be silently repointed by the action owner, enabling supply-chain attacks \u2014 as seen in the trivy-action and kics-github-action compromises. Pin the reference to a full 40-character commit SHA instead, e.g. `uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608`.\n\n**Code Context:**\n``` \nrequires login\n```\n\n**Suggested Fix:**\n_No automatic fix suggestion available_\n\n**Confidence:** 100%\n\n---\n*Fingerprint:* `de1b8d5a37b56048`\n*Location Key:* `/tmp/bug_hunt_repos/brgjr10/api-proxy-tracker/.github/workflows/ci.yml:129:yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag`\n*This issue was created automatically. It will be closed automatically when the underlying code issue is fixed.*\n",
+          "labels": [
+            "automated",
+            "bug",
+            "medium",
+            "semgrep"
+          ],
+          "state": "open",
+          "url": "https://github.com/brgjr10/api-proxy-tracker/issues/24",
+          "repository": "brgjr10/api-proxy-tracker",
+          "created_at": "2026-11-29T20:35:34+00:00",
+          "updated_at": "2026-11-29T20:35:34+00:00",
+          "source_fingerprint": "de1b8d5a37b56048",
+          "source_location_key": "/tmp/bug_hunt_repos/brgjr10/api-proxy-tracker/.github/workflows/ci.yml:129:yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+        },
+        "ddd021cc0cdd1fbd": {
+          "number": 25,
+          "title": "[semgrep] yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-a...",
+          "body": "\ud83d\udfe1 **Automated Bug Detection**\n\n**Tool:** `semgrep`\n**Rule:** `yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag`\n**Severity:** MEDIUM\n**File:** `/tmp/bug_hunt_repos/brgjr10/api-proxy-tracker/.github/workflows/ci.yml:139:9`\n\n**Message:**\nGitHub Actions step uses a mutable tag or branch reference. Tags and branch names can be silently repointed by the action owner, enabling supply-chain attacks \u2014 as seen in the trivy-action and kics-github-action compromises. Pin the reference to a full 40-character commit SHA instead, e.g. `uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608`.\n\n**Code Context:**\n``` \nrequires login\n```\n\n**Suggested Fix:**\n_No automatic fix suggestion available_\n\n**Confidence:** 100%\n\n---\n*Fingerprint:* `ddd021cc0cdd1fbd`\n*Location Key:* `/tmp/bug_hunt_repos/brgjr10/api-proxy-tracker/.github/workflows/ci.yml:139:yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag`\n*This issue was created automatically. It will be closed automatically when the underlying code issue is fixed.*\n",
+          "labels": [
+            "automated",
+            "bug",
+            "medium",
+            "semgrep"
+          ],
+          "state": "open",
+          "url": "https://github.com/brgjr10/api-proxy-tracker/issues/25",
+          "repository": "brgjr10/api-proxy-tracker",
+          "created_at": "2026-11-29T20:35:36+00:00",
+          "updated_at": "2026-11-29T20:35:36+00:00",
+          "source_fingerprint": "ddd021cc0cdd1fbd",
+          "source_location_key": "/tmp/bug_hunt_repos/brgjr10/api-proxy-tracker/.github/workflows/ci.yml:139:yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+        },
+        "bcce3538604ac56c": {
+          "number": 26,
+          "title": "[semgrep] yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-a...",
+          "body": "\ud83d\udfe1 **Automated Bug Detection**\n\n**Tool:** `semgrep`\n**Rule:** `yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag`\n**Severity:** MEDIUM\n**File:** `/tmp/bug_hunt_repos/brgjr10/api-proxy-tracker/.github/workflows/ci.yml:145:9`\n\n**Message:**\nGitHub Actions step uses a mutable tag or branch reference. Tags and branch names can be silently repointed by the action owner, enabling supply-chain attacks \u2014 as seen in the trivy-action and kics-github-action compromises. Pin the reference to a full 40-character commit SHA instead, e.g. `uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608`.\n\n**Code Context:**\n``` \nrequires login\n```\n\n**Suggested Fix:**\n_No automatic fix suggestion available_\n\n**Confidence:** 100%\n\n---\n*Fingerprint:* `bcce3538604ac56c`\n*Location Key:* `/tmp/bug_hunt_repos/brgjr10/api-proxy-tracker/.github/workflows/ci.yml:145:yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag`\n*This issue was created automatically. It will be closed automatically when the underlying code issue is fixed.*\n",
+          "labels": [
+            "automated",
+            "bug",
+            "medium",
+            "semgrep"
+          ],
+          "state": "open",
+          "url": "https://github.com/brgjr10/api-proxy-tracker/issues/26",
+          "repository": "brgjr10/api-proxy-tracker",
+          "created_at": "2026-11-29T20:35:37+00:00",
+          "updated_at": "2026-11-29T20:35:37+00:00",
+          "source_fingerprint": "bcce3538604ac56c",
+          "source_location_key": "/tmp/bug_hunt_repos/brgjr10/api-proxy-tracker/.github/workflows/ci.yml:145:yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+        },
+        "ed410c714442e6b7": {
+          "number": 27,
+          "title": "[semgrep] yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-a...",
+          "body": "\ud83d\udfe1 **Automated Bug Detection**\n\n**Tool:** `semgrep`\n**Rule:** `yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag`\n**Severity:** MEDIUM\n**File:** `/tmp/bug_hunt_repos/brgjr10/api-proxy-tracker/.github/workflows/ci.yml:157:9`\n\n**Message:**\nGitHub Actions step uses a mutable tag or branch reference. Tags and branch names can be silently repointed by the action owner, enabling supply-chain attacks \u2014 as seen in the trivy-action and kics-github-action compromises. Pin the reference to a full 40-character commit SHA instead, e.g. `uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608`.\n\n**Code Context:**\n``` \nrequires login\n```\n\n**Suggested Fix:**\n_No automatic fix suggestion available_\n\n**Confidence:** 100%\n\n---\n*Fingerprint:* `ed410c714442e6b7`\n*Location Key:* `/tmp/bug_hunt_repos/brgjr10/api-proxy-tracker/.github/workflows/ci.yml:157:yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag`\n*This issue was created automatically. It will be closed automatically when the underlying code issue is fixed.*\n",
+          "labels": [
+            "automated",
+            "bug",
+            "medium",
+            "semgrep"
+          ],
+          "state": "open",
+          "url": "https://github.com/brgjr10/api-proxy-tracker/issues/27",
+          "repository": "brgjr10/api-proxy-tracker",
+          "created_at": "2026-11-29T20:35:39+00:00",
+          "updated_at": "2026-11-29T20:35:39+00:00",
+          "source_fingerprint": "ed410c714442e6b7",
+          "source_location_key": "/tmp/bug_hunt_repos/brgjr10/api-proxy-tracker/.github/workflows/ci.yml:157:yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+        },
+        "c9da8391a78c334b": {
+          "number": 28,
+          "title": "[semgrep] yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-a...",
+          "body": "\ud83d\udfe1 **Automated Bug Detection**\n\n**Tool:** `semgrep`\n**Rule:** `yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag`\n**Severity:** MEDIUM\n**File:** `/tmp/bug_hunt_repos/brgjr10/api-proxy-tracker/.github/workflows/ci.yml:175:9`\n\n**Message:**\nGitHub Actions step uses a mutable tag or branch reference. Tags and branch names can be silently repointed by the action owner, enabling supply-chain attacks \u2014 as seen in the trivy-action and kics-github-action compromises. Pin the reference to a full 40-character commit SHA instead, e.g. `uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608`.\n\n**Code Context:**\n``` \nrequires login\n```\n\n**Suggested Fix:**\n_No automatic fix suggestion available_\n\n**Confidence:** 100%\n\n---\n*Fingerprint:* `c9da8391a78c334b`\n*Location Key:* `/tmp/bug_hunt_repos/brgjr10/api-proxy-tracker/.github/workflows/ci.yml:175:yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag`\n*This issue was created automatically. It will be closed automatically when the underlying code issue is fixed.*\n",
+          "labels": [
+            "automated",
+            "bug",
+            "medium",
+            "semgrep"
+          ],
+          "state": "open",
+          "url": "https://github.com/brgjr10/api-proxy-tracker/issues/28",
+          "repository": "brgjr10/api-proxy-tracker",
+          "created_at": "2026-11-29T20:35:41+00:00",
+          "updated_at": "2026-11-29T20:35:41+00:00",
+          "source_fingerprint": "c9da8391a78c334b",
+          "source_location_key": "/tmp/bug_hunt_repos/brgjr10/api-proxy-tracker/.github/workflows/ci.yml:175:yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+        },
+        "bfca94c1d4efdd7a": {
+          "number": 29,
+          "title": "[semgrep] yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-a...",
+          "body": "\ud83d\udfe1 **Automated Bug Detection**\n\n**Tool:** `semgrep`\n**Rule:** `yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag`\n**Severity:** MEDIUM\n**File:** `/tmp/bug_hunt_repos/brgjr10/api-proxy-tracker/.github/workflows/ci.yml:190:9`\n\n**Message:**\nGitHub Actions step uses a mutable tag or branch reference. Tags and branch names can be silently repointed by the action owner, enabling supply-chain attacks \u2014 as seen in the trivy-action and kics-github-action compromises. Pin the reference to a full 40-character commit SHA instead, e.g. `uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608`.\n\n**Code Context:**\n``` \nrequires login\n```\n\n**Suggested Fix:**\n_No automatic fix suggestion available_\n\n**Confidence:** 100%\n\n---\n*Fingerprint:* `bfca94c1d4efdd7a`\n*Location Key:* `/tmp/bug_hunt_repos/brgjr10/api-proxy-tracker/.github/workflows/ci.yml:190:yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag`\n*This issue was created automatically. It will be closed automatically when the underlying code issue is fixed.*\n",
+          "labels": [
+            "automated",
+            "bug",
+            "medium",
+            "semgrep"
+          ],
+          "state": "open",
+          "url": "https://github.com/brgjr10/api-proxy-tracker/issues/29",
+          "repository": "brgjr10/api-proxy-tracker",
+          "created_at": "2026-11-29T20:35:43+00:00",
+          "updated_at": "2026-11-29T20:35:43+00:00",
+          "source_fingerprint": "bfca94c1d4efdd7a",
+          "source_location_key": "/tmp/bug_hunt_repos/brgjr10/api-proxy-tracker/.github/workflows/ci.yml:190:yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+        },
+        "e7e4d3db297702fa": {
+          "number": 30,
+          "title": "[semgrep] yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-a...",
+          "body": "\ud83d\udfe1 **Automated Bug Detection**\n\n**Tool:** `semgrep`\n**Rule:** `yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag`\n**Severity:** MEDIUM\n**File:** `/tmp/bug_hunt_repos/brgjr10/api-proxy-tracker/.github/workflows/ci.yml:196:9`\n\n**Message:**\nGitHub Actions step uses a mutable tag or branch reference. Tags and branch names can be silently repointed by the action owner, enabling supply-chain attacks \u2014 as seen in the trivy-action and kics-github-action compromises. Pin the reference to a full 40-character commit SHA instead, e.g. `uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608`.\n\n**Code Context:**\n``` \nrequires login\n```\n\n**Suggested Fix:**\n_No automatic fix suggestion available_\n\n**Confidence:** 100%\n\n---\n*Fingerprint:* `e7e4d3db297702fa`\n*Location Key:* `/tmp/bug_hunt_repos/brgjr10/api-proxy-tracker/.github/workflows/ci.yml:196:yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag`\n*This issue was created automatically. It will be closed automatically when the underlying code issue is fixed.*\n",
+          "labels": [
+            "automated",
+            "bug",
+            "medium",
+            "semgrep"
+          ],
+          "state": "open",
+          "url": "https://github.com/brgjr10/api-proxy-tracker/issues/30",
+          "repository": "brgjr10/api-proxy-tracker",
+          "created_at": "2026-11-29T20:35:45+00:00",
+          "updated_at": "2026-11-29T20:35:45+00:00",
+          "source_fingerprint": "e7e4d3db297702fa",
+          "source_location_key": "/tmp/bug_hunt_repos/brgjr10/api-proxy-tracker/.github/workflows/ci.yml:196:yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+        },
+        "68c3344ed8af5cd0": {
+          "number": 31,
+          "title": "[sbom] SBOM-MISSING-LICENSE: Package aiodns 3.6.1 has no license declared",
+          "body": "\ud83d\udfe1 **Automated Bug Detection**\n\n**Tool:** `sbom`\n**Rule:** `SBOM-MISSING-LICENSE`\n**Severity:** MEDIUM\n**File:** `SBOM/pypi:0:0`\n\n**Message:**\nPackage aiodns 3.6.1 has no license declared\n\n**Code Context:**\n``` \nN/A\n```\n\n**Suggested Fix:**\n_No automatic fix suggestion available_\n\n**Confidence:** 100%\n\n---\n*Fingerprint:* `68c3344ed8af5cd0`\n*Location Key:* `SBOM/pypi:0:SBOM-MISSING-LICENSE`\n*This issue was created automatically. It will be closed automatically when the underlying code issue is fixed.*\n",
+          "labels": [
+            "automated",
+            "bug",
+            "medium",
+            "sbom"
+          ],
+          "state": "open",
+          "url": "https://github.com/brgjr10/api-proxy-tracker/issues/31",
+          "repository": "brgjr10/api-proxy-tracker",
+          "created_at": "2026-11-29T20:35:47+00:00",
+          "updated_at": "2026-11-29T20:35:47+00:00",
+          "source_fingerprint": "68c3344ed8af5cd0",
+          "source_location_key": "SBOM/pypi:0:SBOM-MISSING-LICENSE"
+        },
+        "617e5a0d53138d6d": {
+          "number": 32,
+          "title": "[sbom] SBOM-MISSING-LICENSE: Package aiohappyeyeballs 2.7.1 has no license declared",
+          "body": "\ud83d\udfe1 **Automated Bug Detection**\n\n**Tool:** `sbom`\n**Rule:** `SBOM-MISSING-LICENSE`\n**Severity:** MEDIUM\n**File:** `SBOM/pypi:0:0`\n\n**Message:**\nPackage aiohappyeyeballs 2.7.1 has no license declared\n\n**Code Context:**\n``` \nN/A\n```\n\n**Suggested Fix:**\n_No automatic fix suggestion available_\n\n**Confidence:** 100%\n\n---\n*Fingerprint:* `617e5a0d53138d6d`\n*Location Key:* `SBOM/pypi:0:SBOM-MISSING-LICENSE`\n*This issue was created automatically. It will be closed automatically when the underlying code issue is fixed.*\n",
+          "labels": [
+            "automated",
+            "bug",
+            "medium",
+            "sbom"
+          ],
+          "state": "open",
+          "url": "https://github.com/brgjr10/api-proxy-tracker/issues/32",
+          "repository": "brgjr10/api-proxy-tracker",
+          "created_at": "2026-11-29T20:35:49+00:00",
+          "updated_at": "2026-11-29T20:35:49+00:00",
+          "source_fingerprint": "617e5a0d53138d6d",
+          "source_location_key": "SBOM/pypi:0:SBOM-MISSING-LICENSE"
+        },
+        "5d99455cdf9cba83": {
+          "number": 33,
+          "title": "[sbom] SBOM-MISSING-LICENSE: Package aiohttp 3.14.5 has no license declared",
+          "body": "\ud83d\udfe1 **Automated Bug Detection**\n\n**Tool:** `sbom`\n**Rule:** `SBOM-MISSING-LICENSE`\n**Severity:** MEDIUM\n**File:** `SBOM/pypi:0:0`\n\n**Message:**\nPackage aiohttp 3.14.5 has no license declared\n\n**Code Context:**\n``` \nN/A\n```\n\n**Suggested Fix:**\n_No automatic fix suggestion available_\n\n**Confidence:** 100%\n\n---\n*Fingerprint:* `5d99455cdf9cba83`\n*Location Key:* `SBOM/pypi:0:SBOM-MISSING-LICENSE`\n*This issue was created automatically. It will be closed automatically when the underlying code issue is fixed.*\n",
+          "labels": [
+            "automated",
+            "bug",
+            "medium",
+            "sbom"
+          ],
+          "state": "open",
+          "url": "https://github.com/brgjr10/api-proxy-tracker/issues/33",
+          "repository": "brgjr10/api-proxy-tracker",
+          "created_at": "2026-11-29T20:35:50+00:00",
+          "updated_at": "2026-11-29T20:35:50+00:00",
+          "source_fingerprint": "5d99455cdf9cba83",
+          "source_location_key": "SBOM/pypi:0:SBOM-MISSING-LICENSE"
+        },
+        "bf7fe80a82b8468c": {
+          "number": 34,
+          "title": "[sbom] SBOM-MISSING-LICENSE: Package aiomultiprocess 0.9.1 has no license declared",
+          "body": "\ud83d\udfe1 **Automated Bug Detection**\n\n**Tool:** `sbom`\n**Rule:** `SBOM-MISSING-LICENSE`\n**Severity:** MEDIUM\n**File:** `SBOM/pypi:0:0`\n\n**Message:**\nPackage aiomultiprocess 0.9.1 has no license declared\n\n**Code Context:**\n``` \nN/A\n```\n\n**Suggested Fix:**\n_No automatic fix suggestion available_\n\n**Confidence:** 100%\n\n---\n*Fingerprint:* `bf7fe80a82b8468c`\n*Location Key:* `SBOM/pypi:0:SBOM-MISSING-LICENSE`\n*This issue was created automatically. It will be closed automatically when the underlying code issue is fixed.*\n",
+          "labels": [
+            "automated",
+            "bug",
+            "medium",
+            "sbom"
+          ],
+          "state": "open",
+          "url": "https://github.com/brgjr10/api-proxy-tracker/issues/34",
+          "repository": "brgjr10/api-proxy-tracker",
+          "created_at": "2026-11-29T20:35:52+00:00",
+          "updated_at": "2026-11-29T20:35:52+00:00",
+          "source_fingerprint": "bf7fe80a82b8468c",
+          "source_location_key": "SBOM/pypi:0:SBOM-MISSING-LICENSE"
+        },
+        "6b2684ed358e7178": {
+          "number": 35,
+          "title": "[sbom] SBOM-MISSING-LICENSE: Package @radix-ui/react-avatar unknown has no license declared",
+          "body": "\ud83d\udfe1 **Automated Bug Detection**\n\n**Tool:** `sbom`\n**Rule:** `SBOM-MISSING-LICENSE`\n**Severity:** MEDIUM\n**File:** `SBOM/npm:0:0`\n\n**Message:**\nPackage @radix-ui/react-avatar unknown has no license declared\n\n**Code Context:**\n``` \nN/A\n```\n\n**Suggested Fix:**\n_No automatic fix suggestion available_\n\n**Confidence:** 100%\n\n---\n*Fingerprint:* `6b2684ed358e7178`\n*Location Key:* `SBOM/npm:0:SBOM-MISSING-LICENSE`\n*This issue was created automatically. It will be closed automatically when the underlying code issue is fixed.*\n",
+          "labels": [
+            "automated",
+            "bug",
+            "medium",
+            "sbom"
+          ],
+          "state": "open",
+          "url": "https://github.com/brgjr10/api-proxy-tracker/issues/35",
+          "repository": "brgjr10/api-proxy-tracker",
+          "created_at": "2026-11-29T20:37:24+00:00",
+          "updated_at": "2026-11-29T20:37:24+00:00",
+          "source_fingerprint": "6b2684ed358e7178",
+          "source_location_key": "SBOM/npm:0:SBOM-MISSING-LICENSE"
+        },
+        "35738a40408760f0": {
+          "number": 36,
+          "title": "[sbom] SBOM-MISSING-LICENSE: Package @radix-ui/react-dialog unknown has no license declared",
+          "body": "\ud83d\udfe1 **Automated Bug Detection**\n\n**Tool:** `sbom`\n**Rule:** `SBOM-MISSING-LICENSE`\n**Severity:** MEDIUM\n**File:** `SBOM/npm:0:0`\n\n**Message:**\nPackage @radix-ui/react-dialog unknown has no license declared\n\n**Code Context:**\n``` \nN/A\n```\n\n**Suggested Fix:**\n_No automatic fix suggestion available_\n\n**Confidence:** 100%\n\n---\n*Fingerprint:* `35738a40408760f0`\n*Location Key:* `SBOM/npm:0:SBOM-MISSING-LICENSE`\n*This issue was created automatically. It will be closed automatically when the underlying code issue is fixed.*\n",
+          "labels": [
+            "automated",
+            "bug",
+            "medium",
+            "sbom"
+          ],
+          "state": "open",
+          "url": "https://github.com/brgjr10/api-proxy-tracker/issues/36",
+          "repository": "brgjr10/api-proxy-tracker",
+          "created_at": "2026-11-29T20:37:26+00:00",
+          "updated_at": "2026-11-29T20:37:26+00:00",
+          "source_fingerprint": "35738a40408760f0",
+          "source_location_key": "SBOM/npm:0:SBOM-MISSING-LICENSE"
+        },
+        "596d1f55c1496f53": {
+          "number": 37,
+          "title": "[sbom] SBOM-MISSING-LICENSE: Package @radix-ui/react-dropdown-menu unknown has no license declared",
+          "body": "\ud83d\udfe1 **Automated Bug Detection**\n\n**Tool:** `sbom`\n**Rule:** `SBOM-MISSING-LICENSE`\n**Severity:** MEDIUM\n**File:** `SBOM/npm:0:0`\n\n**Message:**\nPackage @radix-ui/react-dropdown-menu unknown has no license declared\n\n**Code Context:**\n``` \nN/A\n```\n\n**Suggested Fix:**\n_No automatic fix suggestion available_\n\n**Confidence:** 100%\n\n---\n*Fingerprint:* `596d1f55c1496f53`\n*Location Key:* `SBOM/npm:0:SBOM-MISSING-LICENSE`\n*This issue was created automatically. It will be closed automatically when the underlying code issue is fixed.*\n",
+          "labels": [
+            "automated",
+            "bug",
+            "medium",
+            "sbom"
+          ],
+          "state": "open",
+          "url": "https://github.com/brgjr10/api-proxy-tracker/issues/37",
+          "repository": "brgjr10/api-proxy-tracker",
+          "created_at": "2026-11-29T20:37:27+00:00",
+          "updated_at": "2026-11-29T20:37:27+00:00",
+          "source_fingerprint": "596d1f55c1496f53",
+          "source_location_key": "SBOM/npm:0:SBOM-MISSING-LICENSE"
+        },
+        "c0719a8def0662c2": {
+          "number": 38,
+          "title": "[sbom] SBOM-MISSING-LICENSE: Package @radix-ui/react-label unknown has no license declared",
+          "body": "\ud83d\udfe1 **Automated Bug Detection**\n\n**Tool:** `sbom`\n**Rule:** `SBOM-MISSING-LICENSE`\n**Severity:** MEDIUM\n**File:** `SBOM/npm:0:0`\n\n**Message:**\nPackage @radix-ui/react-label unknown has no license declared\n\n**Code Context:**\n``` \nN/A\n```\n\n**Suggested Fix:**\n_No automatic fix suggestion available_\n\n**Confidence:** 100%\n\n---\n*Fingerprint:* `c0719a8def0662c2`\n*Location Key:* `SBOM/npm:0:SBOM-MISSING-LICENSE`\n*This issue was created automatically. It will be closed automatically when the underlying code issue is fixed.*\n",
+          "labels": [
+            "automated",
+            "bug",
+            "medium",
+            "sbom"
+          ],
+          "state": "open",
+          "url": "https://github.com/brgjr10/api-proxy-tracker/issues/38",
+          "repository": "brgjr10/api-proxy-tracker",
+          "created_at": "2026-11-29T20:37:29+00:00",
+          "updated_at": "2026-11-29T20:37:29+00:00",
+          "source_fingerprint": "c0719a8def0662c2",
+          "source_location_key": "SBOM/npm:0:SBOM-MISSING-LICENSE"
+        },
+        "ec9218c8a37eabcc": {
+          "number": 39,
+          "title": "[sbom] SBOM-MISSING-LICENSE: Package @radix-ui/react-progress unknown has no license declared",
+          "body": "\ud83d\udfe1 **Automated Bug Detection**\n\n**Tool:** `sbom`\n**Rule:** `SBOM-MISSING-LICENSE`\n**Severity:** MEDIUM\n**File:** `SBOM/npm:0:0`\n\n**Message:**\nPackage @radix-ui/react-progress unknown has no license declared\n\n**Code Context:**\n``` \nN/A\n```\n\n**Suggested Fix:**\n_No automatic fix suggestion available_\n\n**Confidence:** 100%\n\n---\n*Fingerprint:* `ec9218c8a37eabcc`\n*Location Key:* `SBOM/npm:0:SBOM-MISSING-LICENSE`\n*This issue was created automatically. It will be closed automatically when the underlying code issue is fixed.*\n",
+          "labels": [
+            "automated",
+            "bug",
+            "medium",
+            "sbom"
+          ],
+          "state": "open",
+          "url": "https://github.com/brgjr10/api-proxy-tracker/issues/39",
+          "repository": "brgjr10/api-proxy-tracker",
+          "created_at": "2026-11-29T20:37:31+00:00",
+          "updated_at": "2026-11-29T20:37:31+00:00",
+          "source_fingerprint": "ec9218c8a37eabcc",
+          "source_location_key": "SBOM/npm:0:SBOM-MISSING-LICENSE"
+        },
+        "83b17a83d186565d": {
+          "number": 40,
+          "title": "[sbom] SBOM-MISSING-LICENSE: Package api-proxy 0.1.0 has no license declared",
+          "body": "\ud83d\udfe1 **Automated Bug Detection**\n\n**Tool:** `sbom`\n**Rule:** `SBOM-MISSING-LICENSE`\n**Severity:** MEDIUM\n**File:** `SBOM/cargo:0:0`\n\n**Message:**\nPackage api-proxy 0.1.0 has no license declared\n\n**Code Context:**\n``` \nN/A\n```\n\n**Suggested Fix:**\n_No automatic fix suggestion available_\n\n**Confidence:** 100%\n\n---\n*Fingerprint:* `83b17a83d186565d`\n*Location Key:* `SBOM/cargo:0:SBOM-MISSING-LICENSE`\n*This issue was created automatically. It will be closed automatically when the underlying code issue is fixed.*\n",
+          "labels": [
+            "automated",
+            "bug",
+            "medium",
+            "sbom"
+          ],
+          "state": "open",
+          "url": "https://github.com/brgjr10/api-proxy-tracker/issues/40",
+          "repository": "brgjr10/api-proxy-tracker",
+          "created_at": "2026-11-29T20:37:47+00:00",
+          "updated_at": "2026-11-29T20:37:47+00:00",
+          "source_fingerprint": "83b17a83d186565d",
+          "source_location_key": "SBOM/cargo:0:SBOM-MISSING-LICENSE"
+        },
+        "8a9a38b30f27819c": {
+          "number": 41,
+          "title": "[provenance] PROVENANCE-MISSING: No supply chain provenance/attestation files found",
+          "body": "\ud83d\udfe2 **Automated Bug Detection**\n\n**Tool:** `provenance`\n**Rule:** `PROVENANCE-MISSING`\n**Severity:** LOW\n**File:** `.:0:0`\n\n**Message:**\nNo supply chain provenance/attestation files found\n\n**Code Context:**\n``` \nN/A\n```\n\n**Suggested Fix:**\n_No automatic fix suggestion available_\n\n**Confidence:** 100%\n\n---\n*Fingerprint:* `8a9a38b30f27819c`\n*Location Key:* `.:0:PROVENANCE-MISSING`\n*This issue was created automatically. It will be closed automatically when the underlying code issue is fixed.*\n",
+          "labels": [
+            "automated",
+            "bug",
+            "low",
+            "provenance"
+          ],
+          "state": "open",
+          "url": "https://github.com/brgjr10/api-proxy-tracker/issues/41",
+          "repository": "brgjr10/api-proxy-tracker",
+          "created_at": "2026-11-29T20:37:49+00:00",
+          "updated_at": "2026-11-29T20:37:49+00:00",
+          "source_fingerprint": "8a9a38b30f27819c",
+          "source_location_key": ".:0:PROVENANCE-MISSING"
+        },
+        "8cc87289aec017cc": {
+          "number": 42,
+          "title": "[provenance] SLSA-MISSING: No SLSA configuration found",
+          "body": "\ud83d\udfe2 **Automated Bug Detection**\n\n**Tool:** `provenance`\n**Rule:** `SLSA-MISSING`\n**Severity:** LOW\n**File:** `.:0:0`\n\n**Message:**\nNo SLSA configuration found\n\n**Code Context:**\n``` \nN/A\n```\n\n**Suggested Fix:**\n_No automatic fix suggestion available_\n\n**Confidence:** 100%\n\n---\n*Fingerprint:* `8cc87289aec017cc`\n*Location Key:* `.:0:SLSA-MISSING`\n*This issue was created automatically. It will be closed automatically when the underlying code issue is fixed.*\n",
+          "labels": [
+            "automated",
+            "bug",
+            "low",
+            "provenance"
+          ],
+          "state": "open",
+          "url": "https://github.com/brgjr10/api-proxy-tracker/issues/42",
+          "repository": "brgjr10/api-proxy-tracker",
+          "created_at": "2026-11-29T20:37:51+00:00",
+          "updated_at": "2026-11-29T20:37:51+00:00",
+          "source_fingerprint": "8cc87289aec017cc",
+          "source_location_key": ".:0:SLSA-MISSING"
+        },
+        "dfdb15ebd22e7ad9": {
+          "number": 43,
+          "title": "[provenance] SIGSTORE-MISSING: No Sigstore/cosign signing configuration found",
+          "body": "\ud83d\udfe2 **Automated Bug Detection**\n\n**Tool:** `provenance`\n**Rule:** `SIGSTORE-MISSING`\n**Severity:** LOW\n**File:** `.:0:0`\n\n**Message:**\nNo Sigstore/cosign signing configuration found\n\n**Code Context:**\n``` \nN/A\n```\n\n**Suggested Fix:**\n_No automatic fix suggestion available_\n\n**Confidence:** 100%\n\n---\n*Fingerprint:* `dfdb15ebd22e7ad9`\n*Location Key:* `.:0:SIGSTORE-MISSING`\n*This issue was created automatically. It will be closed automatically when the underlying code issue is fixed.*\n",
+          "labels": [
+            "automated",
+            "bug",
+            "low",
+            "provenance"
+          ],
+          "state": "open",
+          "url": "https://github.com/brgjr10/api-proxy-tracker/issues/43",
+          "repository": "brgjr10/api-proxy-tracker",
+          "created_at": "2026-11-29T20:37:53+00:00",
+          "updated_at": "2026-11-29T20:37:53+00:00",
+          "source_fingerprint": "dfdb15ebd22e7ad9",
+          "source_location_key": ".:0:SIGSTORE-MISSING"
+        }
+      },
+      "last_scan": "2026-11-29T20:37:53.893583",
+      "last_commit_sha": "d2a04016e05b56dc901a3c39bf6f73bbaf5266aa"
     },
     "brgjr10/radio-camera-bridge": {
       "repo_full_name": "brgjr10/radio-camera-bridge",
@@ -57,9 +941,280 @@
     },
     "brgjr10/brgjr10": {
       "repo_full_name": "brgjr10/brgjr10",
-      "known_issues": {},
-      "last_scan": "2026-11-29T18:10:53.397774",
-      "last_commit_sha": "a9140549f5dae66ab71399d97d35513c8f0477b9"
+      "known_issues": {
+        "865754f437d79703": {
+          "number": 1,
+          "title": "[semgrep] yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-a...",
+          "body": "\ud83d\udfe1 **Automated Bug Detection**\n\n**Tool:** `semgrep`\n**Rule:** `yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag`\n**Severity:** MEDIUM\n**File:** `/tmp/bug_hunt_repos/brgjr10/brgjr10/.github/workflows/notify-profile.yml:45:9`\n\n**Message:**\nGitHub Actions step uses a mutable tag or branch reference. Tags and branch names can be silently repointed by the action owner, enabling supply-chain attacks \u2014 as seen in the trivy-action and kics-github-action compromises. Pin the reference to a full 40-character commit SHA instead, e.g. `uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608`.\n\n**Code Context:**\n``` \nrequires login\n```\n\n**Suggested Fix:**\n_No automatic fix suggestion available_\n\n**Confidence:** 100%\n\n---\n*Fingerprint:* `865754f437d79703`\n*Location Key:* `/tmp/bug_hunt_repos/brgjr10/brgjr10/.github/workflows/notify-profile.yml:45:yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag`\n*This issue was created automatically. It will be closed automatically when the underlying code issue is fixed.*\n",
+          "labels": [
+            "automated",
+            "bug",
+            "medium",
+            "semgrep"
+          ],
+          "state": "open",
+          "url": "https://github.com/brgjr10/brgjr10/issues/1",
+          "repository": "brgjr10/brgjr10",
+          "created_at": "2026-11-29T20:38:09+00:00",
+          "updated_at": "2026-11-29T20:38:09+00:00",
+          "source_fingerprint": "865754f437d79703",
+          "source_location_key": "/tmp/bug_hunt_repos/brgjr10/brgjr10/.github/workflows/notify-profile.yml:45:yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+        },
+        "80b1d7e8632b5372": {
+          "number": 2,
+          "title": "[semgrep] yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-a...",
+          "body": "\ud83d\udfe1 **Automated Bug Detection**\n\n**Tool:** `semgrep`\n**Rule:** `yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag`\n**Severity:** MEDIUM\n**File:** `/tmp/bug_hunt_repos/brgjr10/brgjr10/.github/workflows/pages.yml:52:9`\n\n**Message:**\nGitHub Actions step uses a mutable tag or branch reference. Tags and branch names can be silently repointed by the action owner, enabling supply-chain attacks \u2014 as seen in the trivy-action and kics-github-action compromises. Pin the reference to a full 40-character commit SHA instead, e.g. `uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608`.\n\n**Code Context:**\n``` \nrequires login\n```\n\n**Suggested Fix:**\n_No automatic fix suggestion available_\n\n**Confidence:** 100%\n\n---\n*Fingerprint:* `80b1d7e8632b5372`\n*Location Key:* `/tmp/bug_hunt_repos/brgjr10/brgjr10/.github/workflows/pages.yml:52:yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag`\n*This issue was created automatically. It will be closed automatically when the underlying code issue is fixed.*\n",
+          "labels": [
+            "automated",
+            "bug",
+            "medium",
+            "semgrep"
+          ],
+          "state": "open",
+          "url": "https://github.com/brgjr10/brgjr10/issues/2",
+          "repository": "brgjr10/brgjr10",
+          "created_at": "2026-11-29T20:38:11+00:00",
+          "updated_at": "2026-11-29T20:38:11+00:00",
+          "source_fingerprint": "80b1d7e8632b5372",
+          "source_location_key": "/tmp/bug_hunt_repos/brgjr10/brgjr10/.github/workflows/pages.yml:52:yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+        },
+        "23d8019727ae6911": {
+          "number": 3,
+          "title": "[semgrep] yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-a...",
+          "body": "\ud83d\udfe1 **Automated Bug Detection**\n\n**Tool:** `semgrep`\n**Rule:** `yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag`\n**Severity:** MEDIUM\n**File:** `/tmp/bug_hunt_repos/brgjr10/brgjr10/.github/workflows/pages.yml:54:9`\n\n**Message:**\nGitHub Actions step uses a mutable tag or branch reference. Tags and branch names can be silently repointed by the action owner, enabling supply-chain attacks \u2014 as seen in the trivy-action and kics-github-action compromises. Pin the reference to a full 40-character commit SHA instead, e.g. `uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608`.\n\n**Code Context:**\n``` \nrequires login\n```\n\n**Suggested Fix:**\n_No automatic fix suggestion available_\n\n**Confidence:** 100%\n\n---\n*Fingerprint:* `23d8019727ae6911`\n*Location Key:* `/tmp/bug_hunt_repos/brgjr10/brgjr10/.github/workflows/pages.yml:54:yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag`\n*This issue was created automatically. It will be closed automatically when the underlying code issue is fixed.*\n",
+          "labels": [
+            "automated",
+            "bug",
+            "medium",
+            "semgrep"
+          ],
+          "state": "open",
+          "url": "https://github.com/brgjr10/brgjr10/issues/3",
+          "repository": "brgjr10/brgjr10",
+          "created_at": "2026-11-29T20:38:13+00:00",
+          "updated_at": "2026-11-29T20:38:13+00:00",
+          "source_fingerprint": "23d8019727ae6911",
+          "source_location_key": "/tmp/bug_hunt_repos/brgjr10/brgjr10/.github/workflows/pages.yml:54:yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+        },
+        "fb53671504a2494a": {
+          "number": 4,
+          "title": "[semgrep] yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-a...",
+          "body": "\ud83d\udfe1 **Automated Bug Detection**\n\n**Tool:** `semgrep`\n**Rule:** `yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag`\n**Severity:** MEDIUM\n**File:** `/tmp/bug_hunt_repos/brgjr10/brgjr10/.github/workflows/pages.yml:61:9`\n\n**Message:**\nGitHub Actions step uses a mutable tag or branch reference. Tags and branch names can be silently repointed by the action owner, enabling supply-chain attacks \u2014 as seen in the trivy-action and kics-github-action compromises. Pin the reference to a full 40-character commit SHA instead, e.g. `uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608`.\n\n**Code Context:**\n``` \nrequires login\n```\n\n**Suggested Fix:**\n_No automatic fix suggestion available_\n\n**Confidence:** 100%\n\n---\n*Fingerprint:* `fb53671504a2494a`\n*Location Key:* `/tmp/bug_hunt_repos/brgjr10/brgjr10/.github/workflows/pages.yml:61:yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag`\n*This issue was created automatically. It will be closed automatically when the underlying code issue is fixed.*\n",
+          "labels": [
+            "automated",
+            "bug",
+            "medium",
+            "semgrep"
+          ],
+          "state": "open",
+          "url": "https://github.com/brgjr10/brgjr10/issues/4",
+          "repository": "brgjr10/brgjr10",
+          "created_at": "2026-11-29T20:38:15+00:00",
+          "updated_at": "2026-11-29T20:38:15+00:00",
+          "source_fingerprint": "fb53671504a2494a",
+          "source_location_key": "/tmp/bug_hunt_repos/brgjr10/brgjr10/.github/workflows/pages.yml:61:yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+        },
+        "144b6adcad06cafc": {
+          "number": 5,
+          "title": "[semgrep] yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-a...",
+          "body": "\ud83d\udfe1 **Automated Bug Detection**\n\n**Tool:** `semgrep`\n**Rule:** `yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag`\n**Severity:** MEDIUM\n**File:** `/tmp/bug_hunt_repos/brgjr10/brgjr10/.github/workflows/pages.yml:66:9`\n\n**Message:**\nGitHub Actions step uses a mutable tag or branch reference. Tags and branch names can be silently repointed by the action owner, enabling supply-chain attacks \u2014 as seen in the trivy-action and kics-github-action compromises. Pin the reference to a full 40-character commit SHA instead, e.g. `uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608`.\n\n**Code Context:**\n``` \nrequires login\n```\n\n**Suggested Fix:**\n_No automatic fix suggestion available_\n\n**Confidence:** 100%\n\n---\n*Fingerprint:* `144b6adcad06cafc`\n*Location Key:* `/tmp/bug_hunt_repos/brgjr10/brgjr10/.github/workflows/pages.yml:66:yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag`\n*This issue was created automatically. It will be closed automatically when the underlying code issue is fixed.*\n",
+          "labels": [
+            "automated",
+            "bug",
+            "medium",
+            "semgrep"
+          ],
+          "state": "open",
+          "url": "https://github.com/brgjr10/brgjr10/issues/5",
+          "repository": "brgjr10/brgjr10",
+          "created_at": "2026-11-29T20:38:17+00:00",
+          "updated_at": "2026-11-29T20:38:17+00:00",
+          "source_fingerprint": "144b6adcad06cafc",
+          "source_location_key": "/tmp/bug_hunt_repos/brgjr10/brgjr10/.github/workflows/pages.yml:66:yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+        },
+        "b787016debe273e9": {
+          "number": 6,
+          "title": "[semgrep] yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-a...",
+          "body": "\ud83d\udfe1 **Automated Bug Detection**\n\n**Tool:** `semgrep`\n**Rule:** `yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag`\n**Severity:** MEDIUM\n**File:** `/tmp/bug_hunt_repos/brgjr10/brgjr10/.github/workflows/sync-readme.yml:55:9`\n\n**Message:**\nGitHub Actions step uses a mutable tag or branch reference. Tags and branch names can be silently repointed by the action owner, enabling supply-chain attacks \u2014 as seen in the trivy-action and kics-github-action compromises. Pin the reference to a full 40-character commit SHA instead, e.g. `uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608`.\n\n**Code Context:**\n``` \nrequires login\n```\n\n**Suggested Fix:**\n_No automatic fix suggestion available_\n\n**Confidence:** 100%\n\n---\n*Fingerprint:* `b787016debe273e9`\n*Location Key:* `/tmp/bug_hunt_repos/brgjr10/brgjr10/.github/workflows/sync-readme.yml:55:yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag`\n*This issue was created automatically. It will be closed automatically when the underlying code issue is fixed.*\n",
+          "labels": [
+            "automated",
+            "bug",
+            "medium",
+            "semgrep"
+          ],
+          "state": "open",
+          "url": "https://github.com/brgjr10/brgjr10/issues/6",
+          "repository": "brgjr10/brgjr10",
+          "created_at": "2026-11-29T20:38:19+00:00",
+          "updated_at": "2026-11-29T20:38:19+00:00",
+          "source_fingerprint": "b787016debe273e9",
+          "source_location_key": "/tmp/bug_hunt_repos/brgjr10/brgjr10/.github/workflows/sync-readme.yml:55:yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+        },
+        "5171bcebf8f2db61": {
+          "number": 7,
+          "title": "[semgrep] yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-a...",
+          "body": "\ud83d\udfe1 **Automated Bug Detection**\n\n**Tool:** `semgrep`\n**Rule:** `yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag`\n**Severity:** MEDIUM\n**File:** `/tmp/bug_hunt_repos/brgjr10/brgjr10/.github/workflows/sync-readme.yml:57:9`\n\n**Message:**\nGitHub Actions step uses a mutable tag or branch reference. Tags and branch names can be silently repointed by the action owner, enabling supply-chain attacks \u2014 as seen in the trivy-action and kics-github-action compromises. Pin the reference to a full 40-character commit SHA instead, e.g. `uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608`.\n\n**Code Context:**\n``` \nrequires login\n```\n\n**Suggested Fix:**\n_No automatic fix suggestion available_\n\n**Confidence:** 100%\n\n---\n*Fingerprint:* `5171bcebf8f2db61`\n*Location Key:* `/tmp/bug_hunt_repos/brgjr10/brgjr10/.github/workflows/sync-readme.yml:57:yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag`\n*This issue was created automatically. It will be closed automatically when the underlying code issue is fixed.*\n",
+          "labels": [
+            "automated",
+            "bug",
+            "medium",
+            "semgrep"
+          ],
+          "state": "open",
+          "url": "https://github.com/brgjr10/brgjr10/issues/7",
+          "repository": "brgjr10/brgjr10",
+          "created_at": "2026-11-29T20:38:20+00:00",
+          "updated_at": "2026-11-29T20:38:20+00:00",
+          "source_fingerprint": "5171bcebf8f2db61",
+          "source_location_key": "/tmp/bug_hunt_repos/brgjr10/brgjr10/.github/workflows/sync-readme.yml:57:yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+        },
+        "68c3344ed8af5cd0": {
+          "number": 8,
+          "title": "[sbom] SBOM-MISSING-LICENSE: Package aiodns 3.6.1 has no license declared",
+          "body": "\ud83d\udfe1 **Automated Bug Detection**\n\n**Tool:** `sbom`\n**Rule:** `SBOM-MISSING-LICENSE`\n**Severity:** MEDIUM\n**File:** `SBOM/pypi:0:0`\n\n**Message:**\nPackage aiodns 3.6.1 has no license declared\n\n**Code Context:**\n``` \nN/A\n```\n\n**Suggested Fix:**\n_No automatic fix suggestion available_\n\n**Confidence:** 100%\n\n---\n*Fingerprint:* `68c3344ed8af5cd0`\n*Location Key:* `SBOM/pypi:0:SBOM-MISSING-LICENSE`\n*This issue was created automatically. It will be closed automatically when the underlying code issue is fixed.*\n",
+          "labels": [
+            "automated",
+            "bug",
+            "medium",
+            "sbom"
+          ],
+          "state": "open",
+          "url": "https://github.com/brgjr10/brgjr10/issues/8",
+          "repository": "brgjr10/brgjr10",
+          "created_at": "2026-11-29T20:38:22+00:00",
+          "updated_at": "2026-11-29T20:38:22+00:00",
+          "source_fingerprint": "68c3344ed8af5cd0",
+          "source_location_key": "SBOM/pypi:0:SBOM-MISSING-LICENSE"
+        },
+        "617e5a0d53138d6d": {
+          "number": 9,
+          "title": "[sbom] SBOM-MISSING-LICENSE: Package aiohappyeyeballs 2.7.1 has no license declared",
+          "body": "\ud83d\udfe1 **Automated Bug Detection**\n\n**Tool:** `sbom`\n**Rule:** `SBOM-MISSING-LICENSE`\n**Severity:** MEDIUM\n**File:** `SBOM/pypi:0:0`\n\n**Message:**\nPackage aiohappyeyeballs 2.7.1 has no license declared\n\n**Code Context:**\n``` \nN/A\n```\n\n**Suggested Fix:**\n_No automatic fix suggestion available_\n\n**Confidence:** 100%\n\n---\n*Fingerprint:* `617e5a0d53138d6d`\n*Location Key:* `SBOM/pypi:0:SBOM-MISSING-LICENSE`\n*This issue was created automatically. It will be closed automatically when the underlying code issue is fixed.*\n",
+          "labels": [
+            "automated",
+            "bug",
+            "medium",
+            "sbom"
+          ],
+          "state": "open",
+          "url": "https://github.com/brgjr10/brgjr10/issues/9",
+          "repository": "brgjr10/brgjr10",
+          "created_at": "2026-11-29T20:38:24+00:00",
+          "updated_at": "2026-11-29T20:38:24+00:00",
+          "source_fingerprint": "617e5a0d53138d6d",
+          "source_location_key": "SBOM/pypi:0:SBOM-MISSING-LICENSE"
+        },
+        "5d99455cdf9cba83": {
+          "number": 10,
+          "title": "[sbom] SBOM-MISSING-LICENSE: Package aiohttp 3.14.5 has no license declared",
+          "body": "\ud83d\udfe1 **Automated Bug Detection**\n\n**Tool:** `sbom`\n**Rule:** `SBOM-MISSING-LICENSE`\n**Severity:** MEDIUM\n**File:** `SBOM/pypi:0:0`\n\n**Message:**\nPackage aiohttp 3.14.5 has no license declared\n\n**Code Context:**\n``` \nN/A\n```\n\n**Suggested Fix:**\n_No automatic fix suggestion available_\n\n**Confidence:** 100%\n\n---\n*Fingerprint:* `5d99455cdf9cba83`\n*Location Key:* `SBOM/pypi:0:SBOM-MISSING-LICENSE`\n*This issue was created automatically. It will be closed automatically when the underlying code issue is fixed.*\n",
+          "labels": [
+            "automated",
+            "bug",
+            "medium",
+            "sbom"
+          ],
+          "state": "open",
+          "url": "https://github.com/brgjr10/brgjr10/issues/10",
+          "repository": "brgjr10/brgjr10",
+          "created_at": "2026-11-29T20:38:26+00:00",
+          "updated_at": "2026-11-29T20:38:26+00:00",
+          "source_fingerprint": "5d99455cdf9cba83",
+          "source_location_key": "SBOM/pypi:0:SBOM-MISSING-LICENSE"
+        },
+        "bf7fe80a82b8468c": {
+          "number": 11,
+          "title": "[sbom] SBOM-MISSING-LICENSE: Package aiomultiprocess 0.9.1 has no license declared",
+          "body": "\ud83d\udfe1 **Automated Bug Detection**\n\n**Tool:** `sbom`\n**Rule:** `SBOM-MISSING-LICENSE`\n**Severity:** MEDIUM\n**File:** `SBOM/pypi:0:0`\n\n**Message:**\nPackage aiomultiprocess 0.9.1 has no license declared\n\n**Code Context:**\n``` \nN/A\n```\n\n**Suggested Fix:**\n_No automatic fix suggestion available_\n\n**Confidence:** 100%\n\n---\n*Fingerprint:* `bf7fe80a82b8468c`\n*Location Key:* `SBOM/pypi:0:SBOM-MISSING-LICENSE`\n*This issue was created automatically. It will be closed automatically when the underlying code issue is fixed.*\n",
+          "labels": [
+            "automated",
+            "bug",
+            "medium",
+            "sbom"
+          ],
+          "state": "open",
+          "url": "https://github.com/brgjr10/brgjr10/issues/11",
+          "repository": "brgjr10/brgjr10",
+          "created_at": "2026-11-29T20:38:28+00:00",
+          "updated_at": "2026-11-29T20:38:28+00:00",
+          "source_fingerprint": "bf7fe80a82b8468c",
+          "source_location_key": "SBOM/pypi:0:SBOM-MISSING-LICENSE"
+        },
+        "a416c40d673dd642": {
+          "number": 12,
+          "title": "[sbom] SBOM-MISSING-LICENSE: Package aiosignal 1.4.0 has no license declared",
+          "body": "\ud83d\udfe1 **Automated Bug Detection**\n\n**Tool:** `sbom`\n**Rule:** `SBOM-MISSING-LICENSE`\n**Severity:** MEDIUM\n**File:** `SBOM/pypi:0:0`\n\n**Message:**\nPackage aiosignal 1.4.0 has no license declared\n\n**Code Context:**\n``` \nN/A\n```\n\n**Suggested Fix:**\n_No automatic fix suggestion available_\n\n**Confidence:** 100%\n\n---\n*Fingerprint:* `a416c40d673dd642`\n*Location Key:* `SBOM/pypi:0:SBOM-MISSING-LICENSE`\n*This issue was created automatically. It will be closed automatically when the underlying code issue is fixed.*\n",
+          "labels": [
+            "automated",
+            "bug",
+            "medium",
+            "sbom"
+          ],
+          "state": "open",
+          "url": "https://github.com/brgjr10/brgjr10/issues/12",
+          "repository": "brgjr10/brgjr10",
+          "created_at": "2026-11-29T20:38:29+00:00",
+          "updated_at": "2026-11-29T20:38:29+00:00",
+          "source_fingerprint": "a416c40d673dd642",
+          "source_location_key": "SBOM/pypi:0:SBOM-MISSING-LICENSE"
+        },
+        "8a9a38b30f27819c": {
+          "number": 13,
+          "title": "[provenance] PROVENANCE-MISSING: No supply chain provenance/attestation files found",
+          "body": "\ud83d\udfe2 **Automated Bug Detection**\n\n**Tool:** `provenance`\n**Rule:** `PROVENANCE-MISSING`\n**Severity:** LOW\n**File:** `.:0:0`\n\n**Message:**\nNo supply chain provenance/attestation files found\n\n**Code Context:**\n``` \nN/A\n```\n\n**Suggested Fix:**\n_No automatic fix suggestion available_\n\n**Confidence:** 100%\n\n---\n*Fingerprint:* `8a9a38b30f27819c`\n*Location Key:* `.:0:PROVENANCE-MISSING`\n*This issue was created automatically. It will be closed automatically when the underlying code issue is fixed.*\n",
+          "labels": [
+            "automated",
+            "bug",
+            "low",
+            "provenance"
+          ],
+          "state": "open",
+          "url": "https://github.com/brgjr10/brgjr10/issues/13",
+          "repository": "brgjr10/brgjr10",
+          "created_at": "2026-11-29T20:39:54+00:00",
+          "updated_at": "2026-11-29T20:39:54+00:00",
+          "source_fingerprint": "8a9a38b30f27819c",
+          "source_location_key": ".:0:PROVENANCE-MISSING"
+        },
+        "8cc87289aec017cc": {
+          "number": 14,
+          "title": "[provenance] SLSA-MISSING: No SLSA configuration found",
+          "body": "\ud83d\udfe2 **Automated Bug Detection**\n\n**Tool:** `provenance`\n**Rule:** `SLSA-MISSING`\n**Severity:** LOW\n**File:** `.:0:0`\n\n**Message:**\nNo SLSA configuration found\n\n**Code Context:**\n``` \nN/A\n```\n\n**Suggested Fix:**\n_No automatic fix suggestion available_\n\n**Confidence:** 100%\n\n---\n*Fingerprint:* `8cc87289aec017cc`\n*Location Key:* `.:0:SLSA-MISSING`\n*This issue was created automatically. It will be closed automatically when the underlying code issue is fixed.*\n",
+          "labels": [
+            "automated",
+            "bug",
+            "low",
+            "provenance"
+          ],
+          "state": "open",
+          "url": "https://github.com/brgjr10/brgjr10/issues/14",
+          "repository": "brgjr10/brgjr10",
+          "created_at": "2026-11-29T20:39:56+00:00",
+          "updated_at": "2026-11-29T20:39:56+00:00",
+          "source_fingerprint": "8cc87289aec017cc",
+          "source_location_key": ".:0:SLSA-MISSING"
+        },
+        "dfdb15ebd22e7ad9": {
+          "number": 15,
+          "title": "[provenance] SIGSTORE-MISSING: No Sigstore/cosign signing configuration found",
+          "body": "\ud83d\udfe2 **Automated Bug Detection**\n\n**Tool:** `provenance`\n**Rule:** `SIGSTORE-MISSING`\n**Severity:** LOW\n**File:** `.:0:0`\n\n**Message:**\nNo Sigstore/cosign signing configuration found\n\n**Code Context:**\n``` \nN/A\n```\n\n**Suggested Fix:**\n_No automatic fix suggestion available_\n\n**Confidence:** 100%\n\n---\n*Fingerprint:* `dfdb15ebd22e7ad9`\n*Location Key:* `.:0:SIGSTORE-MISSING`\n*This issue was created automatically. It will be closed automatically when the underlying code issue is fixed.*\n",
+          "labels": [
+            "automated",
+            "bug",
+            "low",
+            "provenance"
+          ],
+          "state": "open",
+          "url": "https://github.com/brgjr10/brgjr10/issues/15",
+          "repository": "brgjr10/brgjr10",
+          "created_at": "2026-11-29T20:39:57+00:00",
+          "updated_at": "2026-11-29T20:39:57+00:00",
+          "source_fingerprint": "dfdb15ebd22e7ad9",
+          "source_location_key": ".:0:SIGSTORE-MISSING"
+        }
+      },
+      "last_scan": "2026-11-29T20:39:58.298511",
+      "last_commit_sha": "56fb5e794fb5afa58306b3c32a25e1ffc3fd139a"
     },
     "brgjr10/kilo-config-management": {
       "repo_full_name": "brgjr10/kilo-config-management",
