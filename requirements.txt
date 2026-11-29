@@ -1,0 +1,43 @@
+# gh-personal-bug-hunt-ci
+# Automated bug hunter that creates issues on repos and auto-closes when fixed
+
+# Core dependencies
+github.py>=1.5.1
+httpx>=0.27.0
+PyYAML>=6.0.1
+rich>=13.7.0
+tenacity>=8.2.3
+gitpython>=3.1.40
+
+# Static analysis / linting (installed via pip in CI)
+# ruff>=0.5.0
+# bandit>=1.7.8
+# semgrep>=1.95.0
+
+# Optional scanners (install separately if needed)
+# eslint (via npx)
+# golangci-lint
+# clippy (via cargo)
+# shellcheck
+# hadolint
+# gitleaks
+# trufflehog
+# pip-audit
+# npm (via npx)
+# govulncheck
+# checkov
+# trivy
+# radon
+# vulture
+# pip-licenses
+# cargo-license
+# go-licenses
+
+# Notifications
+# (httpx already included)
+
+# Testing
+pytest>=8.2.0
+pytest-asyncio>=0.23.0
+pytest-cov>=4.1.0
+respx>=0.21.0

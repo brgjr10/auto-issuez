@@ -1,0 +1,88 @@
+"""
+Example configuration for scanning specific repositories with custom settings.
+"""
+# Copy this to config.yaml and customize
+
+github_token: "${GITHUB_TOKEN}"  # Will be replaced from env/secrets
+global_severity_threshold: "medium"
+max_total_issues_per_run: 200
+dry_run: false
+state_file: ".bug_hunt_state.json"
+log_level: "INFO"
+enable_ruff: true
+enable_bandit: true
+enable_semgrep: true
+semgrep_rules: "auto"  # or "p/security-audit", "p/ci", or path to local rules
+
+repos:
+  # Example: Scan a specific repo with custom settings
+  - owner: "myorg"
+    name: "my-python-project"
+    enabled: true
+    scan_patterns:
+      - "**/*.py"
+      - "**/*.pyi"
+    exclude_patterns:
+      - "**/node_modules/**"
+      - "**/.git/**"
+      - "**/__pycache__/**"
+      - "**/venv/**"
+      - "**/dist/**"
+      - "**/build/**"
+      - "**/migrations/**"
+      - "**/tests/fixtures/**"
+    severity_threshold: "medium"
+    max_issues_per_run: 30
+    auto_close_fixed: true
+    labels:
+      - "bug"
+      - "automated"
+      - "python"
+
+  # Example: Scan a JS/TS repo
+  - owner: "myorg"
+    name: "my-frontend"
+    enabled: true
+    scan_patterns:
+      - "**/*.js"
+      - "**/*.jsx"
+      - "**/*.ts"
+      - "**/*.tsx"
+      - "**/*.json"
+    exclude_patterns:
+      - "**/node_modules/**"
+      - "**/.git/**"
+      - "**/dist/**"
+      - "**/build/**"
+      - "**/.next/**"
+      - "**/coverage/**"
+    severity_threshold: "medium"
+    max_issues_per_run: 50
+    auto_close_fixed: true
+    labels:
+      - "bug"
+      - "automated"
+      - "javascript"
+
+  # Example: Scan a Go repo
+  - owner: "myorg"
+    name: "my-go-service"
+    enabled: true
+    scan_patterns:
+      - "**/*.go"
+    exclude_patterns:
+      - "**/vendor/**"
+      - "**/.git/**"
+      - "**/testdata/**"
+    severity_threshold: "high"
+    max_issues_per_run: 20
+    auto_close_fixed: true
+    labels:
+      - "bug"
+      - "automated"
+      - "go"
+
+  # Example: Disable a repo
+  - owner: "myorg"
+    name: "archived-project"
+    enabled: false

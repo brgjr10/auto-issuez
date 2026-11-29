@@ -1,0 +1,13 @@
+# gh-personal-bug-hunt-ci configuration
+
+github_token: "${GITHUB_TOKEN}"
+global_severity_threshold: "medium"
+max_total_issues_per_run: 200
+dry_run: false
+state_file: ".bug_hunt_state.json"
+log_level: "INFO"
+enable_ruff: true
+enable_bandit: true
+enable_semgrep: true
+semgrep_rules: "auto"
+repos: []  # Empty = auto-discover all accessible repos

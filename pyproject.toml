@@ -1,0 +1,69 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gh-personal-bug-hunt-ci"
+version = "0.1.0"
+description = "Automated bug hunter that creates issues on repos and auto-closes when fixed"
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [{name = "GitHub User", email = "user@github.com"}]
+license = {text = "MIT"}
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
+dependencies = [
+    "github.py>=1.5.1",
+    "httpx>=0.27.0",
+    "PyYAML>=6.0.1",
+    "rich>=13.7.0",
+    "tenacity>=8.2.3",
+    "gitpython>=3.1.40",
+]
+
+[project.optional-dependencies]
+dev = [
+    "ruff>=0.5.0",
+    "bandit>=1.7.8",
+    "semgrep>=1.95.0",
+    "pytest>=8.2.0",
+    "pytest-asyncio>=0.23.0",
+    "pytest-cov>=4.1.0",
+    "respx>=0.21.0",
+    "mypy>=1.10.0",
+    "pre-commit>=3.6.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/user/gh-personal-bug-hunt-ci"
+Repository = "https://github.com/user/gh-personal-bug-hunt-ci"
+Issues = "https://github.com/user/gh-personal-bug-hunt-ci/issues"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["bug_hunter*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+lint.select = ["E", "F", "I", "W", "UP", "B", "C4", "SIM", "T20"]
+lint.ignore = ["S101", "B018"]
+format.quote-style = "double"
+format.indent-style = "space"
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.mypy]
+python_version = "3.11"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = false
+ignore_missing_imports = true
