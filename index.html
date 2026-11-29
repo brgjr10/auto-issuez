@@ -93,13 +93,13 @@ td { vertical-align: middle; }
 <body>
 <div class="container">
     <header>
-        <h1>🐛 Bug Hunt Dashboard</h1>
+        <h1>\U0001f41b Bug Hunt Dashboard</h1>
         <div class="controls">
             <select id="repoFilter"><option value="">All Repositories</option></select>
             <select id="statusFilter"><option value="">All Statuses</option><option value="open">Open</option><option value="closed">Closed</option><option value="fixed">Fixed</option></select>
             <select id="severityFilter"><option value="">All Severities</option><option value="critical">Critical</option><option value="high">High</option><option value="medium">Medium</option><option value="low">Low</option></select>
             <select id="toolFilter"><option value="">All Tools</option></select>
-            <button id="refreshBtn">🔄 Refresh</button>
+            <button id="refreshBtn">\U0001f504 Refresh</button>
         </div>
     </header>
 
@@ -225,7 +225,7 @@ async function loadData() {
                 const resp = await fetch('reports/');
                 if (resp.ok) {
                     const text = await resp.text();
-                    const match = text.match(/hunt_report_[\d_]+\.json/);
+                    const match = text.match(/hunt_report_[\\d_]+\\.json/);
                     if (match) {
                         const reportResp = await fetch('reports/' + match[0]);
                         if (reportResp.ok) {
@@ -379,19 +379,19 @@ function renderPagination(total) {
 
     let html = '';
     if (currentPage > 1) {
-        html += `<button class="page-btn" onclick="goPage(${currentPage - 1})">← Prev</button>`;
+        html += `<button class="page-btn" onclick="goPage(${currentPage - 1})">\u2190 Prev</button>`;
     }
     
     for (let i = 1; i <= totalPages; i++) {
         if (i === 1 || i === totalPages || (i >= currentPage - 2 && i <= currentPage + 2)) {
             html += `<button class="page-btn ${i === currentPage ? 'active' : ''}" onclick="goPage(${i})">${i}</button>`;
         } else if (i === currentPage - 3 || i === currentPage + 3) {
-            html += `<span style="padding: 0 8px; color: var(--text-muted);">…</span>`;
+            html += `<span style="padding: 0 8px; color: var(--text-muted);">\u2026</span>`;
         }
     }
     
     if (currentPage < totalPages) {
-        html += `<button class="page-btn" onclick="goPage(${currentPage + 1})">Next →</button>`;
+        html += `<button class="page-btn" onclick="goPage(${currentPage + 1})">Next \u2192</button>`;
     }
     
     issuesPagination.innerHTML = html;
@@ -439,7 +439,7 @@ function formatDate(dateStr) {
 
 function escapeHtml(text) {
     if (!text) return '';
-    return String(text).replace(/[&<>"']/g, m => ({'&':'&','<':'<','>':'>','"':'"',"'":'''}[m]));
+    return String(text).replace(/[&<>"']/g, m => ({'&':'&','<':'<','>':'>','"':'"',"'":'\''}[m]));
 }
 
 function showEmptyState() {
