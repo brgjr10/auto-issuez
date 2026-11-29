@@ -148,7 +148,7 @@ jobs:
           if git diff --quiet .bug_hunt_state.json dashboard.html 2>/dev/null; then
             echo "No changes to commit"
           else
-            git add .bug_hunt_state.json dashboard.html
+            git add -f .bug_hunt_state.json dashboard.html
             git commit -m "🤖 Update bug hunt state & dashboard [skip ci]"
             git push origin HEAD:${{ github.ref_name }}
             echo "State & dashboard committed"
