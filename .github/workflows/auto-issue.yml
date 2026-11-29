@@ -191,11 +191,10 @@ jobs:
 
       - name: Comment summary on workflow run
         if: always()
-        uses: thollender/gh-workflow-run-comment@v1
-        with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          body: |
-            ## Bug Hunt Summary
+        run: |
+          gh api repos/${{ github.repository }}/issues/${{ github.run_id }}/comments \
+            --method POST \
+            --field body="## Bug Hunt Summary
             - **Repos scanned**: ${{ steps.bug_hunt.outputs.repos_scanned || '0' }}
             - **New issues created**: ${{ steps.bug_hunt.outputs.issues_created || '0' }}
             - **Issues auto-closed (fixed)**: ${{ steps.bug_hunt.outputs.issues_closed || '0' }}
@@ -204,4 +203,6 @@ jobs:
             - **Errors**: ${{ steps.bug_hunt.outputs.errors || '0' }}
             
             Full report available in workflow artifacts.
-            Dashboard: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
+            Dashboard: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/"
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
