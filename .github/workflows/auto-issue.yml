@@ -2,7 +2,7 @@ name: Auto Bug Hunt & Issue Creator
 
 on:
   schedule:
-    - cron: '0 */6 * * *'  # Every 6 hours
+  - cron: '0 0 * * 0'  # Every week on Sunday at midnight
   workflow_dispatch:
     inputs:
       repos:
