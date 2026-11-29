@@ -15,17 +15,16 @@ on:
         type: boolean
         default: false
 
-# Concurrency: cancel in-progress runs for same workflow
 concurrency:
   group: bug-hunt-${{ github.ref }}
   cancel-in-progress: true
 
 permissions:
-  contents: write      # Needed to push state file + dashboard
-  issues: write        # Create/close issues on target repos
-  pull-requests: write # Create auto-fix PRs
-  pages: write         # Deploy dashboard to GitHub Pages
-  id-token: write      # For OIDC token if needed
+  contents: write
+  issues: write
+  pull-requests: write
+  pages: write
+  id-token: write
 
 jobs:
   bug-hunt:
@@ -33,7 +32,6 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 120
     env:
-      # Use PAT for account-wide access (GH_PAT), fallback to GITHUB_TOKEN for single repo
       GH_PAT: ${{ secrets.GH_PAT }}
       GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     
@@ -43,7 +41,7 @@ jobs:
         with:
           repository: ${{ github.repository }}
           token: ${{ secrets.GITHUB_TOKEN }}
-          fetch-depth: 0  # Need full history for state file
+          fetch-depth: 0
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -77,37 +75,41 @@ jobs:
       - name: Install Node.js scanners
         run: |
           npm install -g eslint@latest 2>/dev/null | tail -3
-          # npm audit is built into npm
 
       - name: Install Go scanners
+        continue-on-error: true
         run: |
-          # golangci-lint
-          curl -sSfL https://raw.githubusercontent.com/golangci/golangci-lint/master/install.sh | sh -s -- -b $(go env GOPATH)/bin v1.60.0 2>/dev/null
+          # golangci-lint - try binary download first
+          curl -sSfL https://github.com/golangci/golangci-lint/releases/download/v1.60.0/golangci-lint-1.60.0-linux-amd64.tar.gz | tar -xz -C /usr/local/bin --strip-components=1 2>/dev/null || \
+          curl -sSfL https://raw.githubusercontent.com/golangci/golangci-lint/master/install.sh | sh -s -- -b $(go env GOPATH)/bin v1.60.0 2>/dev/null || true
           export PATH=$PATH:$(go env GOPATH)/bin
           # govulncheck
-          go install golang.org/x/vuln/cmd/govulncheck@latest 2>/dev/null
+          go install golang.org/x/vuln/cmd/govulncheck@latest 2>/dev/null || true
           echo "$(go env GOPATH)/bin" >> $GITHUB_PATH
 
       - name: Install Rust scanners
+        continue-on-error: true
         run: |
-          rustup component add clippy 2>/dev/null
-          cargo install cargo-license 2>/dev/null | tail -3
+          rustup component add clippy 2>/dev/null || true
+          cargo install cargo-license 2>/dev/null | tail -3 || true
           echo "$HOME/.cargo/bin" >> $GITHUB_PATH
 
       - name: Install security scanners
+        continue-on-error: true
         run: |
           # gitleaks
-          curl -sSfL https://github.com/gitleaks/gitleaks/releases/latest/download/gitleaks_$(uname -s)_x64.tar.gz | tar -xz -C /usr/local/bin 2>/dev/null
+          curl -sSfL https://github.com/gitleaks/gitleaks/releases/latest/download/gitleaks_$(uname -s)_x64.tar.gz | tar -xz -C /usr/local/bin 2>/dev/null || true
           # trufflehog
-          curl -sSfL https://github.com/trufflesecurity/trufflehog/releases/latest/download/trufflehog_$(uname -s)_x64.tar.gz | tar -xz -C /usr/local/bin 2>/dev/null
+          curl -sSfL https://github.com/trufflesecurity/trufflehog/releases/latest/download/trufflehog_$(uname -s)_x64.tar.gz | tar -xz -C /usr/local/bin 2>/dev/null || true
           # trivy
-          curl -sSfL https://github.com/aquasecurity/trivy/releases/latest/download/trivy_$(uname -s)-64bit.deb -o /tmp/trivy.deb && sudo dpkg -i /tmp/trivy.deb 2>/dev/null
+          curl -sSfL https://github.com/aquasecurity/trivy/releases/latest/download/trivy_$(uname -s)-64bit.deb -o /tmp/trivy.deb && sudo dpkg -i /tmp/trivy.deb 2>/dev/null || true
           # checkov
-          pip install --break-system-packages checkov 2>/dev/null | tail -3
+          pip install --break-system-packages checkov 2>/dev/null | tail -3 || true
 
       - name: Install Go licenses tool
+        continue-on-error: true
         run: |
-          go install github.com/google/go-licenses@latest 2>/dev/null
+          go install github.com/google/go-licenses@latest 2>/dev/null || true
 
       - name: Configure Git
         run: |
@@ -122,7 +124,6 @@ jobs:
           DRY_RUN: ${{ github.event.inputs.dry_run || 'false' }}
           TARGET_REPOS: ${{ github.event.inputs.repos || '' }}
           LOG_LEVEL: INFO
-          # Notification secrets (optional)
           SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
           SLACK_CHANNEL: ${{ secrets.SLACK_CHANNEL }}
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
@@ -131,14 +132,11 @@ jobs:
           WEBHOOK_URL: ${{ secrets.WEBHOOK_URL }}
           WEBHOOK_SECRET: ${{ secrets.WEBHOOK_SECRET }}
           NOTIFY_ENABLED: ${{ secrets.NOTIFY_ENABLED != '' && 'true' || 'false' }}
-          # Auto-fix config
           AUTO_FIX_ENABLED: ${{ secrets.AUTO_FIX_ENABLED != '' && 'true' || 'true' }}
           MAX_FIXES_PER_PR: ${{ secrets.MAX_FIXES_PER_PR || '20' }}
           AUTO_FIX_REQUIRE_REVIEW: ${{ secrets.AUTO_FIX_REQUIRE_REVIEW != '' && 'true' || 'true' }}
-          # Incremental scanning
           INCREMENTAL_ENABLED: ${{ secrets.INCREMENTAL_ENABLED != '' && 'true' || 'false' }}
           INCREMENTAL_BASE_BRANCH: ${{ secrets.INCREMENTAL_BASE_BRANCH || 'main' }}
-          # Dashboard
           DASHBOARD_ENABLED: ${{ secrets.DASHBOARD_ENABLED != '' && 'true' || 'true' }}
           DASHBOARD_OUTPUT: dashboard.html
         run: |
@@ -147,7 +145,6 @@ jobs:
       - name: Commit state file & dashboard
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         run: |
-          # Check if state file or dashboard changed
           if git diff --quiet .bug_hunt_state.json dashboard.html 2>/dev/null; then
             echo "No changes to commit"
           else
@@ -171,7 +168,7 @@ jobs:
             echo "Dashboard deployed to GitHub Pages branch"
           fi
           
-          # Also copy to docs/ for main branch deployment (if Pages uses main/docs)
+          # Also copy to docs/ for main branch deployment
           mkdir -p docs
           cp dashboard.html docs/index.html
           git add docs/index.html
@@ -192,17 +189,16 @@ jobs:
       - name: Comment summary on workflow run
         if: always()
         run: |
-          gh api repos/${{ github.repository }}/issues/${{ github.run_id }}/comments \
-            --method POST \
-            --field body="## Bug Hunt Summary
-            - **Repos scanned**: ${{ steps.bug_hunt.outputs.repos_scanned || '0' }}
-            - **New issues created**: ${{ steps.bug_hunt.outputs.issues_created || '0' }}
-            - **Issues auto-closed (fixed)**: ${{ steps.bug_hunt.outputs.issues_closed || '0' }}
-            - **Duplicates skipped**: ${{ steps.bug_hunt.outputs.duplicates_skipped || '0' }}
-            - **Auto-fix PRs**: ${{ steps.bug_hunt.outputs.auto_fix_prs || '0' }}
-            - **Errors**: ${{ steps.bug_hunt.outputs.errors || '0' }}
-            
-            Full report available in workflow artifacts.
-            Dashboard: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/"
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # Post summary as a workflow run annotation/summary
+          cat <<'EOF' >> $GITHUB_STEP_SUMMARY
+          ## Bug Hunt Summary
+          - **Repos scanned**: ${{ steps.bug_hunt.outputs.repos_scanned || '0' }}
+          - **New issues created**: ${{ steps.bug_hunt.outputs.issues_created || '0' }}
+          - **Issues auto-closed (fixed)**: ${{ steps.bug_hunt.outputs.issues_closed || '0' }}
+          - **Duplicates skipped**: ${{ steps.bug_hunt.outputs.duplicates_skipped || '0' }}
+          - **Auto-fix PRs**: ${{ steps.bug_hunt.outputs.auto_fix_prs || '0' }}
+          - **Errors**: ${{ steps.bug_hunt.outputs.errors || '0' }}
+          
+          Full report available in workflow artifacts.
+          Dashboard: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
+          EOF
