@@ -219,20 +219,30 @@ async function loadData() {
     reposTable.style.display = 'none';
 
     try {
-        // Try to load from local state file first
+        // Try multiple fetch paths for GitHub Pages deployment
         let state = null;
+
+        // 1. First try .bug_hunt_state.json (works locally and on gh-pages)
         try {
             const resp = await fetch('.bug_hunt_state.json');
             if (resp.ok) state = await resp.json();
         } catch {}
 
-        // If no local state, try to load from reports
+        // 2. Then try latest_report.json (new file deployed to gh-pages)
+        if (!state) {
+            try {
+                const resp = await fetch('latest_report.json');
+                if (resp.ok) state = await resp.json();
+            } catch {}
+        }
+
+        // 3. Fallback to reports/ directory (for local development)
         if (!state) {
             try {
                 const resp = await fetch('reports/');
                 if (resp.ok) {
                     const text = await resp.text();
-                    const match = text.match(/hunt_report_[\\d_]+\\.json/);
+                    const match = text.match(/hunt_report_[\d_]+\.json/);
                     if (match) {
                         const reportResp = await fetch('reports/' + match[0]);
                         if (reportResp.ok) {
@@ -254,6 +264,7 @@ async function loadData() {
         showEmptyState();
     }
 }
+
 
 function processState(state) {
     allIssues = [];
@@ -450,7 +461,7 @@ function formatDate(dateStr) {
 
 function escapeHtml(text) {
     if (!text) return '';
-    return String(text).replace(/[&<>"']/g, m => ({'&':'&','<':'<','>':'>','"':'"',"'":\''}[m]));
+    return String(text).replace(/[&<>"']/g, m => ({'&':'&','<':'<','>':'>','"':'"',"'":"'"}[m]));
 }
 
 function showEmptyState() {
