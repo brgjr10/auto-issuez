@@ -157,30 +157,66 @@ jobs:
       - name: Deploy dashboard to GitHub Pages
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         run: |
-          # Save dashboard before switching branches
+          # Save dashboard, state file, and latest report before switching branches
           if [ -f dashboard.html ]; then
             cp dashboard.html /tmp/dashboard.html
-            
-            # Deploy to gh-pages branch
-            git checkout --orphan gh-pages 2>/dev/null || git checkout gh-pages
-            git rm -rf . 2>/dev/null || true
+          fi
+          if [ -f .bug_hunt_state.json ]; then
+            cp .bug_hunt_state.json /tmp/.bug_hunt_state.json
+          fi
+          # Find latest report in reports/ directory
+          latest_report=$(ls -t reports/*.json 2>/dev/null | head -1)
+          if [ -n "$latest_report" ] && [ -f "$latest_report" ]; then
+            cp "$latest_report" /tmp/latest_report.json
+          fi
+          
+          # Deploy to gh-pages branch
+          git checkout --orphan gh-pages 2>/dev/null || git checkout gh-pages
+          git rm -rf . 2>/dev/null || true
+          
+          # Copy dashboard as index.html
+          if [ -f /tmp/dashboard.html ]; then
             cp /tmp/dashboard.html ./index.html
             git add index.html
-            git commit -m "📊 Deploy bug hunt dashboard [skip ci]" || echo "No dashboard changes"
-            git push origin gh-pages --force
-            echo "Dashboard deployed to GitHub Pages branch"
-            
-            # Also copy to docs/ on main branch
-            git checkout ${{ github.ref_name }}
-            mkdir -p docs
+          fi
+          
+          # Copy state file
+          if [ -f /tmp/.bug_hunt_state.json ]; then
+            cp /tmp/.bug_hunt_state.json ./.bug_hunt_state.json
+            git add .bug_hunt_state.json
+          fi
+          
+          # Copy latest report
+          if [ -f /tmp/latest_report.json ]; then
+            cp /tmp/latest_report.json ./latest_report.json
+            git add latest_report.json
+          fi
+          
+          git commit -m "📊 Deploy bug hunt dashboard [skip ci]" || echo "No dashboard changes"
+          git push origin gh-pages --force
+          echo "Dashboard deployed to GitHub Pages branch"
+          
+          # Also copy to docs/ on main branch
+          git checkout ${{ github.ref_name }}
+          mkdir -p docs
+          if [ -f /tmp/dashboard.html ]; then
             cp /tmp/dashboard.html docs/index.html
             git add docs/index.html
-            git commit -m "📊 Update docs/ dashboard [skip ci]" || echo "No docs changes"
-            git push origin HEAD:${{ github.ref_name }}
-            echo "Dashboard also copied to docs/ for main branch Pages"
-          else
-            echo "No dashboard.html found to deploy"
           fi
+          if [ -f /tmp/.bug_hunt_state.json ]; then
+            cp /tmp/.bug_hunt_state.json docs/.bug_hunt_state.json
+            git add docs/.bug_hunt_state.json
+          fi
+          if [ -f /tmp/latest_report.json ]; then
+            cp /tmp/latest_report.json docs/latest_report.json
+            git add docs/latest_report.json
+          fi
+          git commit -m "📊 Update docs/ dashboard [skip ci]" || echo "No docs changes"
+          git push origin HEAD:${{ github.ref_name }}
+          echo "Dashboard also copied to docs/ for main branch Pages"
+        else
+          echo "No dashboard.html found to deploy"
+        fi
 
       - name: Upload hunt report
         if: always()
