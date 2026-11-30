@@ -7,6 +7,12 @@ from pathlib import Path
 from typing import Optional
 import yaml
 
+try:
+    from dotenv import load_dotenv
+    load_dotenv()
+except ImportError:
+    pass
+
 
 @dataclass
 class RepoConfig:

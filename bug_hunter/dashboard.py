@@ -527,18 +527,104 @@ class DashboardGenerator:
         issues = []
         for repo_name, repo_state in state_dict.get("repos", {}).items():
             for fp, issue in repo_state.get("known_issues", {}).items():
-                issues.append({**issue, "repository": repo_name, "fingerprint": fp})
+                # Parse source_location_key: "file_path:line_number:rule_id"
+                file_path = ""
+                line_number = 0
+                rule_id = ""
+                source_location_key = issue.get("source_location_key", "")
+                if source_location_key:
+                    parts = source_location_key.split(":")
+                    if len(parts) >= 3:
+                        file_path = parts[0]
+                        try:
+                            line_number = int(parts[1])
+                        except ValueError:
+                            line_number = 0
+                        rule_id = ":".join(parts[2:])  # rule_id may contain colons
+                
+                # Extract tool from labels
+                tool = "unknown"
+                labels = issue.get("labels", [])
+                for label in labels:
+                    if label not in ["bug", "automated", "critical", "high", "medium", "low", "fixed", "security", "performance", "style", "documentation", "duplicate"]:
+                        tool = label
+                        break
+                
+                # Extract message from body
+                message = ""
+                body = issue.get("body", "")
+                if body:
+                    # Try to extract message from body
+                    import re
+                    match = re.search(r"\*\*Message:\*\*\s*(.+?)(?:\n\n|\*\*Code)", body, re.DOTALL)
+                    if match:
+                        message = match.group(1).strip()
+                
+                issue_data = {
+                    **issue,
+                    "repository": repo_name,
+                    "fingerprint": fp,
+                    "file_path": file_path,
+                    "line_number": line_number,
+                    "rule_id": rule_id,
+                    "tool": tool,
+                    "message": message,
+                }
+                issues.append(issue_data)
         return issues
     
     def _flatten_repos(self, state_dict: dict) -> dict:
         repos = {}
         for repo_name, repo_state in state_dict.get("repos", {}).items():
+            issues = []
+            for fp, issue in repo_state.get("known_issues", {}).items():
+                # Parse source_location_key: "file_path:line_number:rule_id"
+                file_path = ""
+                line_number = 0
+                rule_id = ""
+                source_location_key = issue.get("source_location_key", "")
+                if source_location_key:
+                    parts = source_location_key.split(":")
+                    if len(parts) >= 3:
+                        file_path = parts[0]
+                        try:
+                            line_number = int(parts[1])
+                        except ValueError:
+                            line_number = 0
+                        rule_id = ":".join(parts[2:])
+                
+                # Extract tool from labels
+                tool = "unknown"
+                labels = issue.get("labels", [])
+                for label in labels:
+                    if label not in ["bug", "automated", "critical", "high", "medium", "low", "fixed", "security", "performance", "style", "documentation", "duplicate"]:
+                        tool = label
+                        break
+                
+                # Extract message from body
+                message = ""
+                body = issue.get("body", "")
+                if body:
+                    import re
+                    match = re.search(r"\*\*Message:\*\*\s*(.+?)(?:\n\n|\*\*Code)", body, re.DOTALL)
+                    if match:
+                        message = match.group(1).strip()
+                
+                issue_data = {
+                    **issue,
+                    "repository": repo_name,
+                    "fingerprint": fp,
+                    "file_path": file_path,
+                    "line_number": line_number,
+                    "rule_id": rule_id,
+                    "tool": tool,
+                    "message": message,
+                }
+                issues.append(issue_data)
+            
             repos[repo_name] = {
                 "name": repo_name,
-                "issues": [
-                    {**issue, "repository": repo_name, "fingerprint": fp}
-                    for fp, issue in repo_state.get("known_issues", {}).items()
-                ],
+                "issues": issues,
                 "last_scan": repo_state.get("last_scan"),
                 "last_commit": repo_state.get("last_commit_sha"),
             }
