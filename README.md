@@ -2,6 +2,8 @@
 
 Automated bug hunter that scans repositories for code issues and creates GitHub issues automatically. Features:
 
+<img width="1280" height="640" alt="image" src="https://github.com/user-attachments/assets/e6ff3e2d-e2af-4cde-b8c7-0d20ef15966f" />
+
 - **18 Scanners**: Python (Ruff, Bandit, Radon, Vulture, pip-audit), JS/TS (ESLint, npm-audit), Go (golangci-lint, govulncheck), Rust (Clippy), Shell (ShellCheck), Docker (Hadolint), Secrets (GitLeaks, TruffleHog), Multi-lang (Semgrep, Trivy), IaC (Checkov), Compliance (Licenses, SBOM, Provenance)
 - **Deduplication**: Content-based SHA256 fingerprints prevent duplicate issues
 - **Auto-close**: Issues automatically closed when fixed on next poll
