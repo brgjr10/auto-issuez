@@ -222,13 +222,21 @@ async function loadData() {
         // Try multiple fetch paths for GitHub Pages deployment
         let state = null;
 
-        // 1. First try .bug_hunt_state.json (works locally and on gh-pages)
+        // 1. First try bug_hunt_state.json (GitHub Pages - no leading dot)
         try {
-            const resp = await fetch('.bug_hunt_state.json');
+            const resp = await fetch('bug_hunt_state.json');
             if (resp.ok) state = await resp.json();
         } catch {}
 
-        // 2. Then try latest_report.json (new file deployed to gh-pages)
+        // 2. Then try .bug_hunt_state.json (local development)
+        if (!state) {
+            try {
+                const resp = await fetch('.bug_hunt_state.json');
+                if (resp.ok) state = await resp.json();
+            } catch {}
+        }
+
+        // 3. Then try latest_report.json (new file deployed to gh-pages)
         if (!state) {
             try {
                 const resp = await fetch('latest_report.json');
@@ -236,7 +244,7 @@ async function loadData() {
             } catch {}
         }
 
-        // 3. Fallback to reports/ directory (for local development)
+        // 4. Fallback to reports/ directory (for local development)
         if (!state) {
             try {
                 const resp = await fetch('reports/');
@@ -264,6 +272,10 @@ async function loadData() {
         showEmptyState();
     }
 }
+REPLACE_ME
+REPLACE_ME
+REPLACE_ME
+REPLACE_ME
 
 
 function processState(state) {
@@ -470,7 +482,7 @@ function showEmptyState() {
     issuesEmpty.innerHTML = `
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 12h6M9 12a9 9 0 110-18 9 9 0 010 18z"/></svg>
         <p>No data found. Run the bug hunter to generate reports.</p>
-        <p style="font-size: 0.875rem; margin-top: 8px;">Expected: <code>.bug_hunt_state.json</code> or <code>reports/hunt_report_*.json</code></p>
+        <p style="font-size: 0.875rem; margin-top: 8px;">Expected: <code>bug_hunt_state.json</code>, <code>.bug_hunt_state.json</code>, <code>latest_report.json</code>, or <code>reports/hunt_report_*.json</code></p>
     `;
     reposLoading.style.display = 'none';
 }

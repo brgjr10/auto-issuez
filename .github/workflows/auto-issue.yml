@@ -182,8 +182,8 @@ jobs:
           
           # Copy state file
           if [ -f /tmp/.bug_hunt_state.json ]; then
-            cp /tmp/.bug_hunt_state.json ./.bug_hunt_state.json
-            git add .bug_hunt_state.json
+            cp /tmp/.bug_hunt_state.json /bug_hunt_state.json
+            git add bug_hunt_state.json
           fi
           
           # Copy latest report
@@ -204,8 +204,8 @@ jobs:
             git add docs/index.html
           fi
           if [ -f /tmp/.bug_hunt_state.json ]; then
-            cp /tmp/.bug_hunt_state.json docs/.bug_hunt_state.json
-            git add docs/.bug_hunt_state.json
+            cp /tmp/.bug_hunt_state.json docs/bug_hunt_state.json
+            git add docs/bug_hunt_state.json
           fi
           if [ -f /tmp/latest_report.json ]; then
             cp /tmp/latest_report.json docs/latest_report.json
