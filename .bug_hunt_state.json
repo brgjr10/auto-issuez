@@ -1,0 +1,77 @@
+{
+  "repos": [
+    {
+      "path": "/home/brgjr10/sample-project",
+      "name": "sample-project",
+      "last_scan": "2026-11-30T10:00:00",
+      "issues": [
+        {
+          "id": "ruff-001",
+          "file_path": "src/main.py",
+          "line_number": 15,
+          "column": 8,
+          "severity": "high",
+          "message": "Unused import 'os'",
+          "rule_id": "F401",
+          "tool": "ruff",
+          "status": "open",
+          "fix_available": true,
+          "fixed_code": "",
+          "context": {}
+        },
+        {
+          "id": "eslint-001",
+          "file_path": "src/components/Button.tsx",
+          "line_number": 42,
+          "column": 3,
+          "severity": "medium",
+          "message": "Missing return type on function",
+          "rule_id": "@typescript-eslint/explicit-function-return-type",
+          "tool": "eslint",
+          "status": "open",
+          "fix_available": true,
+          "fixed_code": "const handleClick = (): void => {\n  console.log('clicked');\n};",
+          "context": {}
+        },
+        {
+          "id": "golangci-001",
+          "file_path": "cmd/server/main.go",
+          "line_number": 28,
+          "column": 5,
+          "severity": "high",
+          "message": "Error return value not checked",
+          "rule_id": "errcheck",
+          "tool": "golangci-lint",
+          "status": "open",
+          "fix_available": false,
+          "fixed_code": null,
+          "context": {}
+        },
+        {
+          "id": "clippy-001",
+          "file_path": "src/lib.rs",
+          "line_number": 10,
+          "column": 1,
+          "severity": "low",
+          "message": "Unnecessary semicolon",
+          "rule_id": "unnecessary_semicolon",
+          "tool": "clippy",
+          "status": "open",
+          "fix_available": true,
+          "fixed_code": "fn foo() -> i32 {\n    42\n}",
+          "context": {}
+        }
+      ],
+      "open_prs": [],
+      "config": {
+        "tools": ["ruff", "eslint", "golangci-lint", "clippy"],
+        "auto_fix": true,
+        "create_pr": true
+      }
+    }
+  ],
+  "last_run": "2026-11-30T10:00:00",
+  "total_issues": 4,
+  "fixed_issues": 0,
+  "config_version": 1
+}
