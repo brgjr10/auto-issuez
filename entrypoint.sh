@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# shellcheck shell=bash
 set -euo pipefail
 
 CONFIG_FILE="/app/bug_hunter_config.json"
@@ -46,10 +47,10 @@ run_scan() {
 
 run_scan
 
-while $RUNNING; do
-    sleep $SCAN_INTERVAL &
-    wait $!
-    if $RUNNING; then
+while [ "$RUNNING" = true ]; do
+    sleep "$SCAN_INTERVAL" &
+    wait "$!"
+    if [ "$RUNNING" = true ]; then
         run_scan
     fi
 done

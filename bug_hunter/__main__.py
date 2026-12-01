@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import json
 import subprocess
 import sys
 import tempfile
@@ -19,122 +20,132 @@ from .github_client import GitHubClient
 from .models import BugHuntState, CodeIssue, GitHubIssue, RepoState, IssueStatus, Severity
 
 
+def _parse_ruff_output(stdout: str, repo_path: Path) -> list[CodeIssue]:
+    issues = []
+    for item in json.loads(stdout):
+        issues.append(CodeIssue(
+            id=f"ruff-{uuid.uuid4().hex[:8]}",
+            file_path=item.get("filename", ""),
+            line_number=item.get("location", {}).get("row", 0),
+            column=item.get("location", {}).get("column", 0),
+            severity=Severity.MEDIUM,
+            message=item.get("message", ""),
+            rule_id=item.get("code"),
+            tool="ruff",
+            fix_available=item.get("fix") is not None,
+        ))
+    return issues
+
+
+def _parse_eslint_output(stdout: str, repo_path: Path) -> list[CodeIssue]:
+    issues = []
+    for item in json.loads(stdout):
+        for msg in item.get("messages", []):
+            issues.append(CodeIssue(
+                id=f"eslint-{uuid.uuid4().hex[:8]}",
+                file_path=item.get("filePath", "").replace(str(repo_path) + "/", ""),
+                line_number=msg.get("line", 0),
+                column=msg.get("column", 0),
+                severity=Severity.HIGH if msg.get("severity") == 2 else Severity.MEDIUM,
+                message=msg.get("message", ""),
+                rule_id=msg.get("ruleId"),
+                tool="eslint",
+                fix_available=msg.get("fix") is not None,
+            ))
+    return issues
+
+
+def _parse_golangci_lint_output(stdout: str, repo_path: Path) -> list[CodeIssue]:
+    issues = []
+    data = json.loads(stdout)
+    for item in data.get("Issues", []):
+        issues.append(CodeIssue(
+            id=f"golangci-{uuid.uuid4().hex[:8]}",
+            file_path=item.get("Pos", {}).get("Filename", "").replace(str(repo_path) + "/", ""),
+            line_number=item.get("Pos", {}).get("Line", 0),
+            column=item.get("Pos", {}).get("Column", 0),
+            severity=Severity.MEDIUM,
+            message=item.get("Text", ""),
+            rule_id=item.get("FromLinter"),
+            tool="golangci-lint",
+        ))
+    return issues
+
+
+def _parse_clippy_output(stdout: str, repo_path: Path) -> list[CodeIssue]:
+    issues = []
+    for line in stdout.strip().split("\n"):
+        if line:
+            item = json.loads(line)
+            if item.get("reason") == "compiler-message":
+                msg = item.get("message", {})
+                spans = msg.get("spans", [])
+                if spans:
+                    span = spans[0]
+                    issues.append(CodeIssue(
+                        id=f"clippy-{uuid.uuid4().hex[:8]}",
+                        file_path=span.get("file_name", "").replace(str(repo_path) + "/", ""),
+                        line_number=span.get("line_start", 0),
+                        column=span.get("column_start", 0),
+                        severity=Severity.HIGH if msg.get("level") == "error" else Severity.MEDIUM,
+                        message=msg.get("message", ""),
+                        rule_id=msg.get("code", {}).get("code") if msg.get("code") else None,
+                        tool="clippy",
+                    ))
+    return issues
+
+
+def _run_linter_command(cmd: list[str], repo_path: Path, timeout: int) -> str | None:
+    try:
+        result = subprocess.run(
+            cmd,
+            cwd=repo_path,
+            capture_output=True,
+            text=True,
+            timeout=timeout,
+        )
+        return result.stdout if result.stdout else None
+    except (subprocess.TimeoutExpired, FileNotFoundError):
+        return None
+
+
+def run_ruff(repo_path: Path) -> list[CodeIssue]:
+    stdout = _run_linter_command(["ruff", "check", "--output-format=json", "."], repo_path, 120)
+    return _parse_ruff_output(stdout, repo_path) if stdout else []
+
+
+def run_eslint(repo_path: Path) -> list[CodeIssue]:
+    stdout = _run_linter_command(["npx", "eslint", ".", "--format=json"], repo_path, 120)
+    return _parse_eslint_output(stdout, repo_path) if stdout else []
+
+
+def run_golangci_lint(repo_path: Path) -> list[CodeIssue]:
+    stdout = _run_linter_command(["golangci-lint", "run", "--out-format=json"], repo_path, 180)
+    return _parse_golangci_lint_output(stdout, repo_path) if stdout else []
+
+
+def run_clippy(repo_path: Path) -> list[CodeIssue]:
+    stdout = _run_linter_command(["cargo", "clippy", "--message-format=json", "--", "-D", "warnings"], repo_path, 180)
+    return _parse_clippy_output(stdout, repo_path) if stdout else []
+
+
+LINTER_DISPATCH = {
+    "ruff": run_ruff,
+    "eslint": run_eslint,
+    "golangci-lint": run_golangci_lint,
+    "clippy": run_clippy,
+}
+
+
 def run_linter(tool: str, repo_path: Path) -> list[CodeIssue]:
     """Run a linter and return issues as CodeIssue objects."""
-    issues = []
-
-    if tool == "ruff":
-        try:
-            result = subprocess.run(
-                ["ruff", "check", "--output-format=json", "."],
-                cwd=repo_path,
-                capture_output=True,
-                text=True,
-                timeout=120,
-            )
-            if result.stdout:
-                import json
-                for item in json.loads(result.stdout):
-                    issues.append(CodeIssue(
-                        id=f"ruff-{uuid.uuid4().hex[:8]}",
-                        file_path=item.get("filename", ""),
-                        line_number=item.get("location", {}).get("row", 0),
-                        column=item.get("location", {}).get("column", 0),
-                        severity=Severity.MEDIUM,
-                        message=item.get("message", ""),
-                        rule_id=item.get("code"),
-                        tool="ruff",
-                        fix_available=item.get("fix") is not None,
-                    ))
-        except (subprocess.TimeoutExpired, FileNotFoundError, json.JSONDecodeError):
-            pass
-
-    elif tool == "eslint":
-        try:
-            result = subprocess.run(
-                ["npx", "eslint", ".", "--format=json"],
-                cwd=repo_path,
-                capture_output=True,
-                text=True,
-                timeout=120,
-            )
-            if result.stdout:
-                import json
-                for item in json.loads(result.stdout):
-                    for msg in item.get("messages", []):
-                        issues.append(CodeIssue(
-                            id=f"eslint-{uuid.uuid4().hex[:8]}",
-                            file_path=item.get("filePath", "").replace(str(repo_path) + "/", ""),
-                            line_number=msg.get("line", 0),
-                            column=msg.get("column", 0),
-                            severity=Severity.HIGH if msg.get("severity") == 2 else Severity.MEDIUM,
-                            message=msg.get("message", ""),
-                            rule_id=msg.get("ruleId"),
-                            tool="eslint",
-                            fix_available=msg.get("fix") is not None,
-                        ))
-        except (subprocess.TimeoutExpired, FileNotFoundError, json.JSONDecodeError):
-            pass
-
-    elif tool == "golangci-lint":
-        try:
-            result = subprocess.run(
-                ["golangci-lint", "run", "--out-format=json"],
-                cwd=repo_path,
-                capture_output=True,
-                text=True,
-                timeout=180,
-            )
-            if result.stdout:
-                import json
-                data = json.loads(result.stdout)
-                for item in data.get("Issues", []):
-                    issues.append(CodeIssue(
-                        id=f"golangci-{uuid.uuid4().hex[:8]}",
-                        file_path=item.get("Pos", {}).get("Filename", "").replace(str(repo_path) + "/", ""),
-                        line_number=item.get("Pos", {}).get("Line", 0),
-                        column=item.get("Pos", {}).get("Column", 0),
-                        severity=Severity.MEDIUM,
-                        message=item.get("Text", ""),
-                        rule_id=item.get("FromLinter"),
-                        tool="golangci-lint",
-                    ))
-        except (subprocess.TimeoutExpired, FileNotFoundError, json.JSONDecodeError):
-            pass
-
-    elif tool == "clippy":
-        try:
-            result = subprocess.run(
-                ["cargo", "clippy", "--message-format=json", "--", "-D", "warnings"],
-                cwd=repo_path,
-                capture_output=True,
-                text=True,
-                timeout=180,
-            )
-            if result.stdout:
-                import json
-                for line in result.stdout.strip().split("\n"):
-                    if line:
-                        item = json.loads(line)
-                        if item.get("reason") == "compiler-message":
-                            msg = item.get("message", {})
-                            spans = msg.get("spans", [])
-                            if spans:
-                                span = spans[0]
-                                issues.append(CodeIssue(
-                                    id=f"clippy-{uuid.uuid4().hex[:8]}",
-                                    file_path=span.get("file_name", "").replace(str(repo_path) + "/", ""),
-                                    line_number=span.get("line_start", 0),
-                                    column=span.get("column_start", 0),
-                                    severity=Severity.HIGH if msg.get("level") == "error" else Severity.MEDIUM,
-                                    message=msg.get("message", ""),
-                                    rule_id=msg.get("code", {}).get("code") if msg.get("code") else None,
-                                    tool="clippy",
-                                ))
-        except (subprocess.TimeoutExpired, FileNotFoundError, json.JSONDecodeError):
-            pass
-
-    return issues
+    linter_fn = LINTER_DISPATCH.get(tool)
+    if linter_fn is None:
+        return []
+    try:
+        return linter_fn(repo_path)
+    except json.JSONDecodeError:
+        return []
 
 
 def clone_repo(repo_config: RepoConfig, github_token: str, temp_dir: Path) -> Path:
@@ -181,7 +192,7 @@ def scan_repo(repo_config: RepoConfig, github_token: str | None, auto_fix: bool,
 
         all_issues = []
         for tool in repo_config.tools:
-            if tool in ("ruff", "eslint", "golangci-lint", "clippy"):
+            if tool in LINTER_DISPATCH:
                 print(f"    Running {tool}...")
                 tool_issues = run_linter(tool, clone_path)
                 all_issues.extend(tool_issues)
