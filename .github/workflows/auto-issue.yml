@@ -214,9 +214,9 @@ jobs:
           git commit -m "📊 Update docs/ dashboard [skip ci]" || echo "No docs changes"
           git push origin HEAD:${{ github.ref_name }}
           echo "Dashboard also copied to docs/ for main branch Pages"
-        else
+          else
           echo "No dashboard.html found to deploy"
-        fi
+          fi
 
       - name: Upload hunt report
         if: always()
