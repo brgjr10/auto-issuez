@@ -1,0 +1,19 @@
+version: '3.8'
+
+services:
+  bug-hunter:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: auto-issuez-bug-hunter
+    env_file:
+      - .env
+    volumes:
+      - ./.bug_hunt_state.json:/data/.bug_hunt_state.json
+    command: >
+      python -m bug_hunter
+      --config /app/bug_hunter_config.json
+      --state /data/.bug_hunt_state.json
+      --fix
+      --create-pr
+    restart: "no"
