@@ -37,7 +37,7 @@ class TestRuffScanner:
         with patch("subprocess.run", side_effect=FileNotFoundError()):
             result = scanner.scan(tmp_path)
         assert len(result.errors) == 1
-        assert "Ruff not installed" in result.errors[0]
+        assert "ruff not installed" in result.errors[0]
     
     def test_severity_mapping(self):
         scanner = RuffScanner()
@@ -102,7 +102,26 @@ class TestSemgrepScanner:
 
 class TestCompositeScanner:
     def test_initialization(self):
-        config = {"enable_ruff": True, "enable_bandit": False, "enable_semgrep": True}
+        # Explicitly disable all scanners except ruff and semgrep
+        config = {
+            "enable_ruff": True,
+            "enable_bandit": False,
+            "enable_semgrep": True,
+            "enable_eslint": False,
+            "enable_golangci_lint": False,
+            "enable_clippy": False,
+            "enable_shellcheck": False,
+            "enable_hadolint": False,
+            "enable_gitleaks": False,
+            "enable_trufflehog": False,
+            "enable_pip_audit": False,
+            "enable_npm_audit": False,
+            "enable_govulncheck": False,
+            "enable_checkov": False,
+            "enable_trivy": False,
+            "enable_radon": False,
+            "enable_vulture": False,
+        }
         scanner = CompositeScanner(config)
         assert len(scanner.scanners) == 2
         scanner_names = [s.__class__.__name__ for s in scanner.scanners]

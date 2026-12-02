@@ -129,6 +129,7 @@ td { vertical-align: middle; }
     <div class="tabs" id="tabs">
         <button class="tab active" data-tab="issues">Issues</button>
         <button class="tab" data-tab="repos">Repositories</button>
+        <button class="tab" data-tab="prs">Pull Requests</button>
         <button class="tab" data-tab="trends">Trends</button>
     </div>
 
@@ -178,6 +179,27 @@ td { vertical-align: middle; }
         </table>
     </div>
 
+    <div class="tab-panel" id="panel-prs">
+        <div class="loading" id="prsLoading"><div class="spinner"></div>Loading pull requests...</div>
+        <table id="prsTable" style="display:none;">
+            <thead>
+                <tr>
+                    <th>Repository</th>
+                    <th>PR</th>
+                    <th>Title</th>
+                    <th>Status</th>
+                    <th>Files Changed</th>
+                    <th>Created</th>
+                </tr>
+            </thead>
+            <tbody id="prsBody"></tbody>
+        </table>
+        <div class="empty-state" id="prsEmpty" style="display:none;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 12h6M9 12a9 9 0 110-18 9 9 0 010 18z"/></svg>
+            <p>No pull requests found</p>
+        </div>
+    </div>
+
     <div class="tab-panel" id="panel-trends">
         <div class="empty-state">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 3v18h18M7 16l4-4 4 4 6-6"/></svg>
@@ -189,7 +211,8 @@ td { vertical-align: middle; }
 <script>
 // State
 let allIssues = [];
-let allRepos = {};
+let allRepos = [];
+let allPRs = [];
 let currentPage = 1;
 const PAGE_SIZE = 50;
 
@@ -209,6 +232,10 @@ const issueCount = document.getElementById('issueCount');
 const reposTable = document.getElementById('reposTable');
 const reposBody = document.getElementById('reposBody');
 const reposLoading = document.getElementById('reposLoading');
+const prsTable = document.getElementById('prsTable');
+const prsBody = document.getElementById('prsBody');
+const prsLoading = document.getElementById('prsLoading');
+const prsEmpty = document.getElementById('prsEmpty');
 
 // Load data
 async function loadData() {
@@ -217,6 +244,9 @@ async function loadData() {
     issuesEmpty.style.display = 'none';
     reposLoading.style.display = 'block';
     reposTable.style.display = 'none';
+    prsLoading.style.display = 'block';
+    prsTable.style.display = 'none';
+    prsEmpty.style.display = 'none';
 
     try {
         // Try multiple fetch paths for GitHub Pages deployment
@@ -272,34 +302,59 @@ async function loadData() {
         showEmptyState();
     }
 }
-REPLACE_ME
-REPLACE_ME
-REPLACE_ME
-REPLACE_ME
-
 
 function processState(state) {
     allIssues = [];
-    allRepos = {};
+    allRepos = [];
+    allPRs = [];
 
-    // Extract issues from state
-    for (const [repoName, repoState] of Object.entries(state.repos || {})) {
-        allRepos[repoName] = {
+    // New format: repos is a list of RepoState objects
+    for (const repoState of state.repos || []) {
+        const repoName = repoState.path || repoState.repo_full_name || repoState.name;
+        
+        // Build repo summary
+        const repoSummary = {
             name: repoName,
             issues: [],
+            open_prs: repoState.open_prs || [],
             lastScan: repoState.last_scan,
-            lastCommit: repoState.last_commit_sha,
         };
-
-        for (const [fp, issue] of Object.entries(repoState.known_issues || {})) {
+        
+        // Add CodeIssues from repoState.issues
+        for (const issue of repoState.issues || []) {
             const issueData = {
                 ...issue,
                 repository: repoName,
-                fingerprint: fp,
+                url: issue.url || "",
+                number: issue.number || 0,
+                state: issue.state || "open",
+                created_at: issue.created_at || new Date().toISOString(),
+                labels: issue.labels || [],
+                title: issue.title || issue.rule_id || "Unknown",
+                body: issue.body || issue.message || "",
+                rule_id: issue.rule_id,
+                tool: issue.tool,
+                severity: issue.severity,
+                source_location_key: issue.file_path ? `${issue.file_path}:${issue.line_number}:${issue.rule_id}` : "",
             };
             allIssues.push(issueData);
-            allRepos[repoName].issues.push(issueData);
+            repoSummary.issues.push(issueData);
         }
+        
+        // Also add GitHubIssues from open_prs (these are the ones created on GitHub)
+        for (const pr of repoState.open_prs || []) {
+            const prData = {
+                ...pr,
+                repository: repoName,
+            };
+            allIssues.push(prData);
+            repoSummary.issues.push(prData);
+            
+            // Also track as PR
+            allPRs.push(prData);
+        }
+        
+        allRepos.push(repoSummary);
     }
 
     // Populate filters
@@ -307,13 +362,18 @@ function processState(state) {
     renderStats();
     renderIssues();
     renderRepos();
+    renderPRs();
     issuesLoading.style.display = 'none';
     reposLoading.style.display = 'none';
+    prsLoading.style.display = 'none';
 }
 
 function populateFilters() {
     const repos = [...new Set(allIssues.map(i => i.repository))].sort();
-    const tools = [...new Set(allIssues.map(i => i.labels?.find(l => !['bug','automated','critical','high','medium','low'].includes(l)) || i.labels?.[0] || 'unknown'))].sort();
+    const tools = [...new Set(allIssues.map(i => {
+        const labels = i.labels || [];
+        return labels.find(l => !['bug','automated','critical','high','medium','low','fixed','security','performance','style','documentation','duplicate'].includes(l)) || labels[0] || 'unknown';
+    }))].sort();
 
     reposFilter.innerHTML = '<option value="">All Repositories</option>' + repos.map(r => `<option value="${r}">${r}</option>`).join('');
     toolFilter.innerHTML = '<option value="">All Tools</option>' + tools.map(t => `<option value="${t}">${t}</option>`).join('');
@@ -324,7 +384,7 @@ function renderStats() {
     const bySeverity = { critical: 0, high: 0, medium: 0, low: 0, fixed: 0 };
     
     for (const issue of allIssues) {
-        const sev = issue.labels?.find(l => ['critical','high','medium','low','fixed'].includes(l)) || 'medium';
+        const sev = (issue.severity || (issue.labels || []).find(l => ['critical','high','medium','low','fixed'].includes(l)) || 'medium');
         if (bySeverity.hasOwnProperty(sev)) bySeverity[sev]++;
     }
 
@@ -334,8 +394,8 @@ function renderStats() {
     document.getElementById('statMedium').textContent = bySeverity.medium;
     document.getElementById('statLow').textContent = bySeverity.low;
     document.getElementById('statFixed').textContent = bySeverity.fixed;
-    document.getElementById('statRepos').textContent = Object.keys(allRepos).length;
-    document.getElementById('statTools').textContent = [...new Set(allIssues.map(i => i.labels?.[0]))].length;
+    document.getElementById('statRepos').textContent = allRepos.length;
+    document.getElementById('statTools').textContent = [...new Set(allIssues.map(i => i.tool || (i.labels || [])[0]))].length;
 }
 
 function getFilteredIssues() {
@@ -349,14 +409,14 @@ function getFilteredIssues() {
 
     if (repo) filtered = filtered.filter(i => i.repository === repo);
     if (status) filtered = filtered.filter(i => i.state === status);
-    if (severity) filtered = filtered.filter(i => i.labels?.includes(severity));
-    if (tool) filtered = filtered.filter(i => i.labels?.includes(tool));
+    if (severity) filtered = filtered.filter(i => i.severity === severity || (i.labels || []).includes(severity));
+    if (tool) filtered = filtered.filter(i => i.tool === tool || (i.labels || []).includes(tool));
     if (search) {
         filtered = filtered.filter(i => 
-            i.title?.toLowerCase().includes(search) ||
-            i.file_path?.toLowerCase().includes(search) ||
-            i.rule_id?.toLowerCase().includes(search) ||
-            i.message?.toLowerCase().includes(search)
+            (i.title || '').toLowerCase().includes(search) ||
+            (i.rule_id || '').toLowerCase().includes(search) ||
+            (i.message || '').toLowerCase().includes(search) ||
+            (i.source_location_key || '').toLowerCase().includes(search)
         );
     }
 
@@ -381,20 +441,32 @@ function renderIssues() {
     issuesEmpty.style.display = 'none';
 
     issuesBody.innerHTML = pageIssues.map(issue => {
-        const severityLabel = issue.labels?.find(l => ['critical','high','medium','low'].includes(l)) || 'medium';
+        const labels = issue.labels || [];
+        const severityLabel = issue.severity || labels.find(l => ['critical','high','medium','low'].includes(l)) || 'medium';
         const statusLabel = issue.state || 'open';
-        const toolLabel = issue.labels?.find(l => !['bug','automated','critical','high','medium','low','fixed'].includes(l)) || issue.tool || 'unknown';
+        const toolLabel = issue.tool || labels.find(l => !['bug','automated','critical','high','medium','low','fixed','security','performance','style','documentation','duplicate'].includes(l)) || 'unknown';
         
+        // Parse file_path and line from source_location_key
+        let filePath = '', lineNumber = 0;
+        const sourceLoc = issue.source_location_key || '';
+        if (sourceLoc) {
+            const parts = sourceLoc.split(':');
+            if (parts.length >= 2) {
+                filePath = parts[0];
+                lineNumber = parseInt(parts[1]) || 0;
+            }
+        }
+
         return `
             <tr>
                 <td><span class="repo-name">${escapeHtml(issue.repository)}</span></td>
                 <td>
-                    <a href="${escapeHtml(issue.url)}" target="_blank" class="issue-link">#${issue.number}</a>
+                    ${issue.url ? `<a href="${escapeHtml(issue.url)}" target="_blank" class="issue-link">#${issue.number}</a>` : `#${issue.number}`}
                     <br><small>${escapeHtml(issue.rule_id || 'unknown')}</small>
                 </td>
                 <td><span class="tool-badge">${escapeHtml(toolLabel)}</span></td>
                 <td><span class="severity ${severityLabel}">${severityLabel}</span></td>
-                <td><span class="file-path">${escapeHtml(issue.file_path)}:${issue.line_number}</span></td>
+                <td><span class="file-path">${escapeHtml(filePath)}:${lineNumber}</span></td>
                 <td><span class="status-badge ${statusLabel}">${statusLabel}</span></td>
                 <td>${formatDate(issue.created_at)}</td>
             </tr>
@@ -438,12 +510,12 @@ function goPage(page) {
 }
 
 function renderRepos() {
-    const repoList = Object.values(allRepos).sort((a, b) => b.issues.length - a.issues.length);
+    const repoList = [...allRepos].sort((a, b) => b.issues.length - a.issues.length);
     
     reposBody.innerHTML = repoList.map(repo => {
         const bySeverity = { critical: 0, high: 0, medium: 0, low: 0, fixed: 0 };
         for (const issue of repo.issues) {
-            const sev = issue.labels?.find(l => ['critical','high','medium','low','fixed'].includes(l)) || 'medium';
+            const sev = issue.severity || (issue.labels || []).find(l => ['critical','high','medium','low','fixed'].includes(l)) || 'medium';
             if (bySeverity.hasOwnProperty(sev)) bySeverity[sev]++;
         }
         
@@ -464,6 +536,31 @@ function renderRepos() {
     reposTable.style.display = 'table';
 }
 
+function renderPRs() {
+    if (allPRs.length === 0) {
+        prsTable.style.display = 'none';
+        prsEmpty.style.display = 'block';
+        return;
+    }
+    
+    prsTable.style.display = 'table';
+    prsEmpty.style.display = 'none';
+    
+    prsBody.innerHTML = allPRs.map(pr => {
+        const statusLabel = pr.state || 'open';
+        return `
+            <tr>
+                <td><span class="repo-name">${escapeHtml(pr.repository)}</span></td>
+                <td><a href="${escapeHtml(pr.url)}" target="_blank" class="issue-link">#${pr.number}</a></td>
+                <td>${escapeHtml(pr.title)}</td>
+                <td><span class="status-badge ${statusLabel}">${statusLabel}</span></td>
+                <td><span class="file-path">${(pr.files_changed || []).join(', ') || '-'}</span></td>
+                <td>${formatDate(pr.created_at)}</td>
+            </tr>
+        `;
+    }).join('');
+}
+
 function formatDate(dateStr) {
     if (!dateStr) return '-';
     try {
@@ -473,7 +570,7 @@ function formatDate(dateStr) {
 
 function escapeHtml(text) {
     if (!text) return '';
-    return String(text).replace(/[&<>"']/g, m => ({'&':'&','<':'<','>':'>','"':'"',"'":"'"}[m]));
+    return String(text).replace(/[&<>"']/g, m => ({'&':'&','<':'<','>':'>','"':'"',"'":'''}[m]));
 }
 
 function showEmptyState() {
@@ -485,6 +582,8 @@ function showEmptyState() {
         <p style="font-size: 0.875rem; margin-top: 8px;">Expected: <code>bug_hunt_state.json</code>, <code>.bug_hunt_state.json</code>, <code>latest_report.json</code>, or <code>reports/hunt_report_*.json</code></p>
     `;
     reposLoading.style.display = 'none';
+    prsLoading.style.display = 'none';
+    prsEmpty.style.display = 'block';
 }
 
 // Event listeners
@@ -512,7 +611,6 @@ setInterval(loadData, 5 * 60 * 1000);
 </html>
 """
 
-
 class DashboardGenerator:
     """Generates the HTML dashboard from bug hunt state."""
     
@@ -530,17 +628,22 @@ class DashboardGenerator:
             # Merge report data
             if "repo_results" in latest_report:
                 for repo_name, repo_data in latest_report["repo_results"].items():
-                    if repo_name not in state_dict.get("repos", {}):
-                        state_dict.setdefault("repos", {})[repo_name] = {"known_issues": {}, "last_scan": None}
-                    # Could merge additional stats here
+                    # Find matching repo in state_dict
+                    for repo in state_dict.get("repos", []):
+                        if repo.get("path") == repo_name:
+                            # Could merge additional stats here
+                            pass
         
         # Create HTML with embedded data
         html = DASHBOARD_HTML.replace(
             "let allIssues = [];",
             f"let allIssues = {json.dumps(self._flatten_issues(state_dict))};"
         ).replace(
-            "let allRepos = {};",
+            "let allRepos = [];",
             f"let allRepos = {json.dumps(self._flatten_repos(state_dict))};"
+        ).replace(
+            "let allPRs = [];",
+            f"let allPRs = {json.dumps(self._flatten_prs(state_dict))};"
         )
         
         self.output_path.write_text(html)
@@ -548,110 +651,92 @@ class DashboardGenerator:
     
     def _flatten_issues(self, state_dict: dict) -> list:
         issues = []
-        for repo_name, repo_state in state_dict.get("repos", {}).items():
-            for fp, issue in repo_state.get("known_issues", {}).items():
-                # Parse source_location_key: "file_path:line_number:rule_id"
-                file_path = ""
-                line_number = 0
-                rule_id = ""
-                source_location_key = issue.get("source_location_key", "")
-                if source_location_key:
-                    parts = source_location_key.split(":")
-                    if len(parts) >= 3:
-                        file_path = parts[0]
-                        try:
-                            line_number = int(parts[1])
-                        except ValueError:
-                            line_number = 0
-                        rule_id = ":".join(parts[2:])  # rule_id may contain colons
-                
-                # Extract tool from labels
-                tool = "unknown"
-                labels = issue.get("labels", [])
-                for label in labels:
-                    if label not in ["bug", "automated", "critical", "high", "medium", "low", "fixed", "security", "performance", "style", "documentation", "duplicate"]:
-                        tool = label
-                        break
-                
-                # Extract message from body
-                message = ""
-                body = issue.get("body", "")
-                if body:
-                    # Try to extract message from body
-                    import re
-                    match = re.search(r"\*\*Message:\*\*\s*(.+?)(?:\n\n|\*\*Code)", body, re.DOTALL)
-                    if match:
-                        message = match.group(1).strip()
-                
+        for repo_state in state_dict.get("repos", []):
+            repo_name = repo_state.get("path", repo_state.get("name", ""))
+            
+            # Add CodeIssues from repo_state.issues
+            for issue in repo_state.get("issues", []):
+                # CodeIssue has: file_path, line_number, rule_id, message, severity, tool, etc.
                 issue_data = {
                     **issue,
                     "repository": repo_name,
-                    "fingerprint": fp,
-                    "file_path": file_path,
-                    "line_number": line_number,
-                    "rule_id": rule_id,
-                    "tool": tool,
-                    "message": message,
+                    "url": issue.get("url", ""),
+                    "number": issue.get("number", 0),
+                    "state": issue.get("state", "open"),
+                    "created_at": issue.get("created_at", ""),
+                    "labels": issue.get("labels", []),
+                    "title": issue.get("title", issue.get("rule_id", "Unknown")),
+                    "body": issue.get("body", issue.get("message", "")),
+                    "rule_id": issue.get("rule_id"),
+                    "tool": issue.get("tool"),
+                    "severity": issue.get("severity"),
+                    "source_location_key": f"{issue.get('file_path', '')}:{issue.get('line_number', 0)}:{issue.get('rule_id', '')}" if issue.get('file_path') else "",
                 }
                 issues.append(issue_data)
+            
+            # Also add GitHubIssues from open_prs
+            for pr in repo_state.get("open_prs", []):
+                pr_data = {
+                    **pr,
+                    "repository": repo_name,
+                }
+                issues.append(pr_data)
+        
         return issues
     
     def _flatten_repos(self, state_dict: dict) -> dict:
         repos = {}
-        for repo_name, repo_state in state_dict.get("repos", {}).items():
+        for repo_state in state_dict.get("repos", []):
+            repo_name = repo_state.get("path", repo_state.get("name", ""))
             issues = []
-            for fp, issue in repo_state.get("known_issues", {}).items():
-                # Parse source_location_key: "file_path:line_number:rule_id"
-                file_path = ""
-                line_number = 0
-                rule_id = ""
-                source_location_key = issue.get("source_location_key", "")
-                if source_location_key:
-                    parts = source_location_key.split(":")
-                    if len(parts) >= 3:
-                        file_path = parts[0]
-                        try:
-                            line_number = int(parts[1])
-                        except ValueError:
-                            line_number = 0
-                        rule_id = ":".join(parts[2:])
-                
-                # Extract tool from labels
-                tool = "unknown"
-                labels = issue.get("labels", [])
-                for label in labels:
-                    if label not in ["bug", "automated", "critical", "high", "medium", "low", "fixed", "security", "performance", "style", "documentation", "duplicate"]:
-                        tool = label
-                        break
-                
-                # Extract message from body
-                message = ""
-                body = issue.get("body", "")
-                if body:
-                    import re
-                    match = re.search(r"\*\*Message:\*\*\s*(.+?)(?:\n\n|\*\*Code)", body, re.DOTALL)
-                    if match:
-                        message = match.group(1).strip()
-                
+            
+            # Add CodeIssues
+            for issue in repo_state.get("issues", []):
                 issue_data = {
                     **issue,
                     "repository": repo_name,
-                    "fingerprint": fp,
-                    "file_path": file_path,
-                    "line_number": line_number,
-                    "rule_id": rule_id,
-                    "tool": tool,
-                    "message": message,
+                    "file_path": issue.get("file_path", ""),
+                    "line_number": issue.get("line_number", 0),
+                    "rule_id": issue.get("rule_id", ""),
+                    "tool": issue.get("tool", "unknown"),
+                    "message": issue.get("message", ""),
+                    "severity": issue.get("severity", "medium"),
+                    "state": issue.get("state", "open"),
+                    "created_at": issue.get("created_at", ""),
+                    "labels": issue.get("labels", []),
+                    "title": issue.get("title", issue.get("rule_id", "Unknown")),
+                    "body": issue.get("body", issue.get("message", "")),
+                    "url": issue.get("url", ""),
+                    "number": issue.get("number", 0),
                 }
                 issues.append(issue_data)
+            
+            # Also add GitHubIssues from open_prs
+            for pr in repo_state.get("open_prs", []):
+                pr_data = {
+                    **pr,
+                    "repository": repo_name,
+                }
+                issues.append(pr_data)
             
             repos[repo_name] = {
                 "name": repo_name,
                 "issues": issues,
                 "last_scan": repo_state.get("last_scan"),
-                "last_commit": repo_state.get("last_commit_sha"),
             }
         return repos
+    
+    def _flatten_prs(self, state_dict: dict) -> list:
+        prs = []
+        for repo_state in state_dict.get("repos", []):
+            repo_name = repo_state.get("path", repo_state.get("name", ""))
+            for pr in repo_state.get("open_prs", []):
+                pr_data = {
+                    **pr,
+                    "repository": repo_name,
+                }
+                prs.append(pr_data)
+        return prs
     
     def _load_latest_report(self, reports_dir: Path) -> Optional[dict]:
         if not reports_dir.exists():

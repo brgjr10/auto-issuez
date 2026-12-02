@@ -167,10 +167,7 @@ class BugHunter:
         }
         
         # Get or create repo state
-        repo_state = self.state.repos.get(repo_config.full_name)
-        if repo_state is None:
-            repo_state = RepoState(repo_full_name=repo_config.full_name)
-            self.state.repos[repo_config.full_name] = repo_state
+        repo_state = self.state.get_or_create_repo(repo_config.full_name)
         
         # Clone/update repository
         try:
@@ -180,13 +177,9 @@ class BugHunter:
             repo_result["errors"] += 1
             return repo_result
         
-        # Get current commit SHA
-        current_sha = self.repo_manager.get_current_commit_sha(repo_path)
-        
-        # Check if repo has changed since last scan
-        if repo_state.last_commit_sha == current_sha and repo_state.last_scan:
-            logger.info(f"  {repo_config.full_name} unchanged since last scan, skipping")
-            return repo_result
+        # Get current commit SHA - we could store this in RepoConfig or track separately
+        # For now, we'll just scan every time since we don't have last_commit_sha in new schema
+        # Could be added back to RepoState if needed
         
         # Run all scanners
         all_issues = []
@@ -226,7 +219,6 @@ class BugHunter:
         
         if not all_issues:
             logger.info(f"  No issues found in {repo_config.full_name}")
-            repo_state.last_commit_sha = current_sha
             repo_state.last_scan = datetime.now()
             return repo_result
         
@@ -256,20 +248,23 @@ class BugHunter:
             current_fingerprints.add(issue.fingerprint)
             
             # Check if we already have this issue tracked
-            existing_tracked = repo_state.known_issues.get(issue.fingerprint)
+            existing_tracked = repo_state.get_issue_by_fingerprint(issue.fingerprint)
             
-            if existing_tracked and existing_tracked.state == IssueStatus.OPEN:
-                # Issue already exists and is open
+            # Also check open PRs/Issues
+            existing_github_issue = repo_state.get_pr_by_fingerprints([issue.fingerprint])
+            
+            if existing_github_issue and existing_github_issue.state == IssueStatus.OPEN:
+                # Issue already exists and is open on GitHub
                 pass
-            elif existing_tracked and existing_tracked.state == IssueStatus.CLOSED:
+            elif existing_github_issue and existing_github_issue.state == IssueStatus.CLOSED:
                 # Issue was closed but reappeared - reopen
                 if not self.config.dry_run:
                     try:
-                        gh_issue = gh_repo.get_issue(number=existing_tracked.number)
+                        gh_issue = gh_repo.get_issue(number=existing_github_issue.number)
                         if gh_issue.state == "closed":
                             gh_issue.edit(state="open")
-                            existing_tracked.state = IssueStatus.OPEN
-                            logger.info(f"  Reopened issue #{existing_tracked.number}")
+                            existing_github_issue.state = IssueStatus.OPEN
+                            logger.info(f"  Reopened issue #{existing_github_issue.number}")
                     except Exception as e:
                         logger.error(f"Failed to reopen issue: {e}")
             else:
@@ -277,7 +272,10 @@ class BugHunter:
                 if not self.config.dry_run:
                     creation_result = self.github.create_issue(gh_repo, issue, repo_config, labels_map)
                     if creation_result.success:
-                        repo_state.known_issues[issue.fingerprint] = creation_result.issue
+                        # Store the CodeIssue in repo_state.issues for persistence
+                        repo_state.issues.append(issue)
+                        # Store the GitHubIssue in repo_state.open_prs
+                        repo_state.open_prs.append(creation_result.issue)
                         repo_result["issues_created"] += 1
                         logger.info(f"  Created issue #{creation_result.issue.number}: {issue.rule_id} ({issue.tool})")
                     elif creation_result.is_duplicate:
@@ -292,8 +290,8 @@ class BugHunter:
         
         # Auto-close issues that are no longer present
         if repo_config.auto_close_fixed:
-            for fingerprint, tracked_issue in list(repo_state.known_issues.items()):
-                if tracked_issue.state == IssueStatus.OPEN and fingerprint not in current_fingerprints:
+            for tracked_issue in repo_state.open_prs:
+                if tracked_issue.state == IssueStatus.OPEN and tracked_issue.source_fingerprint not in current_fingerprints:
                     if not self.config.dry_run:
                         closed = self.github.close_issue(gh_repo, tracked_issue.number, "Automatically fixed")
                         if closed:
@@ -311,13 +309,24 @@ class BugHunter:
                 if fixable_issues:
                     fix_result = self.auto_fixer.create_fix_pr(gh_repo, fixable_issues)
                     if fix_result.success:
+                        # Store the PR in repo_state.open_prs as a GitHubIssue
+                        repo_state.open_prs.append(GitHubIssue(
+                            number=fix_result.pr_number,
+                            title=fix_result.pr_title,
+                            body=fix_result.pr_body,
+                            labels=fix_result.pr_labels,
+                            state=IssueStatus.OPEN,
+                            url=fix_result.pr_url,
+                            repository=repo_config.full_name,
+                            source_fingerprint=fixable_issues[0].fingerprint if fixable_issues else "",
+                            source_location_key="",
+                        ))
                         repo_result["auto_fix_prs"] += 1
                         logger.info(f"  Created auto-fix PR #{fix_result.pr_number}: {fix_result.pr_url}")
             except Exception as e:
                 logger.warning(f"Auto-fix failed: {e}")
         
         # Update repo state
-        repo_state.last_commit_sha = current_sha
         repo_state.last_scan = datetime.now()
         
         return repo_result
