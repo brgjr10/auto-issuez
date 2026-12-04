@@ -11,7 +11,6 @@ COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 COPY bug_hunter/ ./bug_hunter/
 COPY bug_hunter_config.json .
-COPY .bug_hunt_state.json .
 COPY entrypoint.sh .
 RUN chmod +x entrypoint.sh
 # Healthcheck
